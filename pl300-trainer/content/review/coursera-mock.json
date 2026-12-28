@@ -1,0 +1,406 @@
+{
+  "version": "coursera-mock-2026",
+  "title": "Repaso: simulacro Coursera PL-300",
+  "questions": [
+    {
+      "id": "cr-01", "domain": "prepare", "objective": "Obtener y conectar datos", "subObjective": "Conectores y orígenes", "type": "single", "difficulty": 2,
+      "stem": "Varios archivos de Excel están en una **carpeta** sincronizada con **OneDrive for Business**. Necesitas importar los datos **sin usar el gateway**. ¿Qué conector usas?",
+      "options": [{"id":"a","text":"Excel workbook"},{"id":"b","text":"SharePoint folder"},{"id":"c","text":"OneDrive for Business"},{"id":"d","text":"SharePoint list"}],
+      "correct": ["b"],
+      "explanation": {"why": "OneDrive for Business está montado **sobre SharePoint**. Para traer **todos los archivos de una carpeta** usas el conector **SharePoint folder** apuntando a la URL. Al ser nube-a-nube, no necesita gateway.", "whyNot": {"a":"Excel workbook importa UN solo libro, no una carpeta entera.","c":"Trae un libro/elemento, no combina todos los archivos de la carpeta.","d":"Una lista de SharePoint son filas de una lista, no archivos de Excel."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/connect-data/desktop-connect-sharepoint-folder", "tags": ["conectores","OneDrive","SharePoint","sin gateway"]
+    },
+    {
+      "id": "cr-02", "domain": "prepare", "objective": "Obtener y conectar datos", "subObjective": "Orígenes de datos", "type": "single", "difficulty": 2,
+      "stem": "Necesitas crear un origen de datos que se pueda **usar sin conexión (offline)**. ¿Cuál eliges?",
+      "options": [{"id":"a","text":"SharePoint"},{"id":"b","text":"Common Data Services"},{"id":"c","text":"Microsoft OneDrive"},{"id":"d","text":"SQL Server"}],
+      "correct": ["c"],
+      "explanation": {"why": "OneDrive sincroniza una **copia local** de los archivos en tu equipo, así que puedes trabajar con ellos aunque no tengas internet.", "whyNot": {"a":"SharePoint vive en línea; requiere conexión.","b":"Dataverse (CDS) es un servicio en la nube, requiere conexión.","d":"SQL Server necesita el servidor en ejecución y conexión de red."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/connect-data/service-connect-to-files", "tags": ["offline","OneDrive","orígenes"]
+    },
+    {
+      "id": "cr-03", "domain": "prepare", "objective": "Modo de almacenamiento", "subObjective": "Import vs DirectQuery", "type": "multi", "difficulty": 2,
+      "stem": "¿Cuáles son beneficios del modo **Import** frente a **DirectQuery**? Marca todas.",
+      "options": [{"id":"a","text":"Import minimiza el uso de espacio en disco"},{"id":"b","text":"Import admite la función Q&A"},{"id":"c","text":"Import casi no necesita actualización de datos"},{"id":"d","text":"Import admite Quick insights"},{"id":"e","text":"Import permite configuración por tabla"}],
+      "correct": ["b","d"],
+      "explanation": {"why": "Al cargar los datos al modelo, Import habilita experiencias que DirectQuery limita: **Q&A** (preguntas en lenguaje natural) y **Quick insights**.", "whyNot": {"a":"Falso: Import usa MÁS disco/memoria porque guarda los datos.","c":"Falso: justo Import SÍ necesita refresco programado para estar al día.","e":"La configuración por tabla (storage mode mixto) es de modelos compuestos/DirectQuery, no una ventaja de Import."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/connect-data/desktop-directquery-about", "tags": ["Import","DirectQuery","Q&A","quick insights"]
+    },
+    {
+      "id": "cr-04", "domain": "prepare", "objective": "Transformar y cargar", "subObjective": "Rendimiento de importación", "type": "single", "difficulty": 3,
+      "stem": "Un origen usa **SELECT de SQL con subconsultas** sobre varias tablas. Al importar recibes **Timeout expired**, aunque el servidor tiene ancho de banda y baja latencia. ¿Qué haces para minimizar el timeout?",
+      "options": [{"id":"a","text":"Dividir la sentencia SQL en orígenes separados"},{"id":"b","text":"Implementar agrupaciones (GROUP BY) en el SQL"},{"id":"c","text":"Implementar agregaciones en el SQL"},{"id":"d","text":"Reemplazar subconsultas por consultas anidadas"}],
+      "correct": ["c"],
+      "explanation": {"why": "Agregar en el **origen** (SUM, COUNT, etc.) reduce la cantidad de filas devueltas, así la consulta termina mucho más rápido y evita el timeout.", "whyNot": {"a":"Partir en varios orígenes no reduce el costo de la consulta pesada.","b":"Agrupar ayuda, pero por sí solo sin funciones de agregación no reduce el volumen; la clave es agregar.","d":"Anidar no reduce los datos devueltos."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/guidance/import-modeling-data-reduction", "tags": ["timeout","SQL","agregaciones","rendimiento"]
+    },
+    {
+      "id": "cr-05", "domain": "prepare", "objective": "Perfilar y limpiar", "subObjective": "Calidad de datos", "type": "single", "difficulty": 1,
+      "stem": "¿Cómo aseguras la **exactitud de los datos antes** de analizar?",
+      "options": [{"id":"a","text":"Herramientas de data profiling"},{"id":"b","text":"Herramientas de modelado"},{"id":"c","text":"Herramientas de transformación"},{"id":"d","text":"Herramientas de visualización"}],
+      "correct": ["a"],
+      "explanation": {"why": "El **data profiling** (Column quality, Column distribution, Column profile) mide errores, nulos y valores válidos, para confiar en el dato antes de analizar.", "whyNot": {"b":"Modelar es un paso posterior.","c":"Transformar corrige, pero primero necesitas DIAGNOSTICAR con profiling.","d":"Visualizar es el final del proceso."}},
+      "sourceUrl": "https://learn.microsoft.com/power-query/data-profiling-tools", "tags": ["profiling","calidad"]
+    },
+    {
+      "id": "cr-06", "domain": "prepare", "objective": "Transformar y cargar", "subObjective": "Reducir datos", "type": "single", "difficulty": 1,
+      "stem": "Tu modelo tiene un dataset enorme que quieres reducir. ¿Qué interfaz usas para reducir los datos?",
+      "options": [{"id":"a","text":"Editor avanzado (Advanced editor)"},{"id":"b","text":"Editor de Power Query"},{"id":"c","text":"Data modeler"},{"id":"d","text":"Vista de datos de Power BI Desktop"}],
+      "correct": ["b"],
+      "explanation": {"why": "En el **editor de Power Query** quitas filas y columnas, filtras y agrupas ANTES de cargar, reduciendo el tamaño del modelo.", "whyNot": {"a":"El Advanced editor solo muestra el código M; no es donde 'reduces' de forma práctica.","c":"El modelador gestiona relaciones/medidas, no reduce filas de origen.","d":"La vista de datos solo muestra lo ya cargado."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/guidance/import-modeling-data-reduction", "tags": ["power query","reducir"]
+    },
+    {
+      "id": "cr-07", "domain": "prepare", "objective": "Transformar y cargar", "subObjective": "Combinar consultas", "type": "single", "difficulty": 1,
+      "stem": "Tienes dos hojas de Excel de unidades distintas con **las mismas columnas y estructura**. ¿Qué función de Power Query usas para unificarlas en un solo dataset?",
+      "options": [{"id":"a","text":"Merge"},{"id":"b","text":"Group"},{"id":"c","text":"Append"},{"id":"d","text":"Manage"}],
+      "correct": ["c"],
+      "explanation": {"why": "**Append (Anexar)** apila las FILAS de tablas con la misma estructura, una debajo de otra.", "whyNot": {"a":"Merge (Combinar) une por COLUMNAS mediante una clave (como un JOIN), no apila filas.","b":"Group agrega/resume, no combina tablas.","d":"Manage no combina datasets."}},
+      "sourceUrl": "https://learn.microsoft.com/power-query/append-queries", "tags": ["append","merge","combinar"]
+    },
+    {
+      "id": "cr-08", "domain": "prepare", "objective": "Transformar y cargar", "subObjective": "Filtrar filas", "type": "single", "difficulty": 1,
+      "stem": "¿Cómo filtras filas en Power BI según condiciones durante la transformación?",
+      "options": [{"id":"a","text":"Aplicar 'Remove rows'"},{"id":"b","text":"Aplicar 'Exclude values'"},{"id":"c","text":"Usar la opción Sort"},{"id":"d","text":"Usar 'Filter rows' y especificar las condiciones"}],
+      "correct": ["d"],
+      "explanation": {"why": "En Power Query, **Filter rows** te deja definir condiciones (igual a, mayor que, contiene, etc.) para conservar solo las filas que cumplen.", "whyNot": {"a":"Remove rows quita por posición (primeras/últimas/alternas), no por condición lógica.","b":"No es la operación general por condiciones.","c":"Sort ordena, no filtra."}},
+      "sourceUrl": "https://learn.microsoft.com/power-query/filter-values", "tags": ["filtrar","power query"]
+    },
+    {
+      "id": "cr-09", "domain": "model", "objective": "Optimizar el rendimiento", "subObjective": "Agregaciones", "type": "single", "difficulty": 2,
+      "stem": "Accedes a SQL Server por **DirectQuery** con millones de filas y quieres agrupar por año y región. Crear tablas **agregadas** reduce el dataset. ¿Qué elemento de Power BI permite crear agregaciones?",
+      "options": [{"id":"a","text":"Vista de datos"},{"id":"b","text":"Vista de modelo (Model view)"},{"id":"c","text":"Editor de Power Query"},{"id":"d","text":"Vista de página"}],
+      "correct": ["b"],
+      "explanation": {"why": "Las **agregaciones** se definen en la **Vista de modelo** (clic derecho en la tabla → Manage aggregations / Administrar agregaciones).", "whyNot": {"a":"La vista de datos solo muestra datos importados.","c":"Power Query transforma, no define agregaciones del modelo.","d":"La vista de página es para el lienzo del reporte."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/transform-model/aggregations-advanced", "tags": ["agregaciones","DirectQuery","model view"]
+    },
+    {
+      "id": "cr-10", "domain": "model", "objective": "Diseñar el modelo", "subObjective": "Hechos vs dimensiones", "type": "single", "difficulty": 1,
+      "stem": "Modelo de RR.HH.: tabla de **hechos** con evaluaciones de desempeño y tablas de **dimensión** de empleados y departamentos. ¿Qué tipo de dato guardan normalmente las tablas de dimensión?",
+      "options": [{"id":"a","text":"Información descriptiva de empleados y departamentos"},{"id":"b","text":"Datos transaccionales de empleados"},{"id":"c","text":"Detalle de las evaluaciones de desempeño"},{"id":"d","text":"Métricas agregadas de desempeño"}],
+      "correct": ["a"],
+      "explanation": {"why": "Las **dimensiones** guardan atributos **descriptivos** (nombre, puesto, departamento) para filtrar y agrupar; la **tabla de hechos** guarda lo transaccional y las métricas.", "whyNot": {"b":"Lo transaccional va en la tabla de hechos.","c":"El detalle de evaluaciones es el hecho.","d":"Las métricas agregadas se calculan desde los hechos, no se guardan en la dimensión."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/guidance/star-schema", "tags": ["esquema estrella","dimensión","hechos"]
+    },
+    {
+      "id": "cr-11", "domain": "prepare", "objective": "Perfilar y limpiar", "subObjective": "Detectar anomalías de datos", "type": "single", "difficulty": 1,
+      "stem": "¿Qué interfaz usas para identificar **anomalías de datos** en un dataset importado desde Excel?",
+      "options": [{"id":"a","text":"El editor de Power Query"},{"id":"b","text":"La vista de datos"},{"id":"c","text":"La vista de modelo"},{"id":"d","text":"El editor avanzado de Power Query"}],
+      "correct": ["a"],
+      "explanation": {"why": "En el **editor de Power Query** usas las herramientas de perfilado de columnas (calidad, distribución, perfil) para detectar errores, nulos y valores atípicos.", "whyNot": {"b":"La vista de datos no tiene herramientas de perfilado.","c":"La vista de modelo es de relaciones.","d":"El editor avanzado solo muestra código M."}},
+      "sourceUrl": "https://learn.microsoft.com/power-query/data-profiling-tools", "tags": ["anomalías","profiling"]
+    },
+    {
+      "id": "cr-12", "domain": "prepare", "objective": "Perfilar y limpiar", "subObjective": "Perfilado sobre todo el dataset", "type": "single", "difficulty": 2,
+      "stem": "En Power Query las estadísticas de columna muestran **1000 filas**, pero el origen tiene **5000**. ¿Qué haces para que las estadísticas usen TODAS las filas?",
+      "options": [{"id":"a","text":"Seleccionar 'Column profiling based on entire data set'"},{"id":"b","text":"Crear un parámetro Top N de filas"},{"id":"c","text":"Cambiar la carga de Import a DirectQuery"},{"id":"d","text":"Agregar un paso Table.Buffer con M"}],
+      "correct": ["a"],
+      "explanation": {"why": "Por defecto el perfilado se basa en las **primeras 1000 filas**. En la barra de estado cambias a **'Column profiling based on entire data set'** para que use todo.", "whyNot": {"b":"Top N limita aún más las filas.","c":"El modo de almacenamiento no cambia el alcance del perfilado.","d":"Table.Buffer cachea en memoria, no cambia el alcance de las estadísticas."}},
+      "sourceUrl": "https://learn.microsoft.com/power-query/data-profiling-tools", "tags": ["profiling","entire dataset"]
+    },
+    {
+      "id": "cr-13", "domain": "manage", "objective": "Administrar", "subObjective": "Dataflows", "type": "single", "difficulty": 1,
+      "stem": "¿Qué componente de Power BI permite crear y administrar **dataflows**?",
+      "options": [{"id":"a","text":"Power BI data modeler"},{"id":"b","text":"Power BI Desktop"},{"id":"c","text":"Power Query desde Desktop"},{"id":"d","text":"Power BI Service"}],
+      "correct": ["d"],
+      "explanation": {"why": "Los **dataflows** se crean y administran en el **Power BI Service** (usan Power Query Online en el navegador).", "whyNot": {"a":"No existe como lugar para dataflows.","b":"Desktop crea modelos/reportes, no dataflows.","c":"Power Query de Desktop transforma el modelo local, no crea dataflows del servicio."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/transform-model/dataflows/dataflows-create", "tags": ["dataflows","servicio"]
+    },
+    {
+      "id": "cr-14", "domain": "prepare", "objective": "Transformar y cargar", "subObjective": "Reference vs Duplicate", "type": "single", "difficulty": 2,
+      "stem": "Tienes una consulta con muchas transformaciones y necesitas **duplicar la tabla** para otro análisis **sin repetir los pasos**. ¿Qué haces?",
+      "options": [{"id":"a","text":"Duplicar y guardar el .pbix con otro nombre"},{"id":"b","text":"Duplicar el modelo de datos"},{"id":"c","text":"Duplicate query (duplicar consulta)"},{"id":"d","text":"Reference query (referenciar consulta)"}],
+      "correct": ["d"],
+      "explanation": {"why": "Una consulta **referenciada** toma como punto de partida el **resultado** de la consulta original, así NO repites los pasos ya hechos.", "whyNot": {"a":"Duplicar el archivo no resuelve nada dentro del modelo.","b":"No existe 'duplicar modelo' para esto.","c":"Duplicate COPIA todos los pasos (sí los repite) y queda independiente."}},
+      "sourceUrl": "https://learn.microsoft.com/power-query/reference-queries", "tags": ["reference","duplicate","power query"]
+    },
+    {
+      "id": "cr-15", "domain": "model", "objective": "Diseñar el modelo", "subObjective": "Relaciones y filtrado", "type": "multi", "difficulty": 3,
+      "stem": "Modelo con Sales, Products y Date. Product→Sales y Date→Sales son **uno-a-varios**. Quieres analizar **productos vendidos por año**. ¿Qué haces? Marca todas. (⚠️ Pregunta mal redactada del simulador.)",
+      "options": [{"id":"a","text":"Relación muchos-a-muchos entre Date y Sales"},{"id":"b","text":"Dirección de filtro cruzado 'Ambas' entre Product y Sales"},{"id":"c","text":"Dirección de filtro cruzado 'Ambas' entre Date y Sales"},{"id":"d","text":"Relación muchos-a-muchos entre Product y Sales"},{"id":"e","text":"Usar USERELATIONSHIP para manejar la dirección del filtro"}],
+      "correct": ["e"],
+      "explanation": {"why": "La clave del simulador marca **USERELATIONSHIP**. En la realidad, con un esquema estrella normal NO necesitas nada de esto: basta poner Producto y el Año (de Date) con una medida de ventas y el modelo ya cruza por la tabla de hechos.", "whyNot": {"a":"Cambiar a muchos-a-muchos rompe el esquema estrella sin necesidad.","b":"Filtro 'Ambas' innecesario; genera ambigüedad y peor rendimiento.","c":"Igual que b: no hace falta forzar 'Ambas'.","d":"Muchos-a-muchos incorrecto para una relación 1:*."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/transform-model/desktop-relationships-understand", "tags": ["relaciones","cross-filter","estrella"]
+    },
+    {
+      "id": "cr-16", "domain": "model", "objective": "Cálculos DAX", "subObjective": "Relaciones inactivas", "type": "single", "difficulty": 2,
+      "stem": "La tabla de hechos se relaciona con Calendar por **varias relaciones inactivas** (OrderDate, DeliveryDate, ShipDate). ¿Cómo usas una relación inactiva en una medida DAX?",
+      "options": [{"id":"a","text":"Con USERELATIONSHIP"},{"id":"b","text":"Desde la ventana Manage relationships"},{"id":"c","text":"Con CROSSFILTER"},{"id":"d","text":"Con KEEPFILTERS"}],
+      "correct": ["a"],
+      "explanation": {"why": "**USERELATIONSHIP** activa temporalmente una relación inactiva solo para esa medida, p. ej. `CALCULATE(SUM(Sales[Amount]), USERELATIONSHIP(Sales[ShipDate], Date[Date]))`.", "whyNot": {"b":"Manage relationships cambia el modelo entero, no por medida.","c":"CROSSFILTER cambia la DIRECCIÓN del filtro, no activa una inactiva.","d":"KEEPFILTERS conserva filtros existentes, no activa relaciones."}},
+      "sourceUrl": "https://learn.microsoft.com/dax/userelationship-function-dax", "tags": ["USERELATIONSHIP","relaciones inactivas"]
+    },
+    {
+      "id": "cr-17", "domain": "model", "objective": "Cálculos DAX", "subObjective": "Tabla de fechas", "type": "single", "difficulty": 2,
+      "stem": "Quieres crear una tabla de fechas **que coincida con el rango de fechas de la tabla de hechos**. ¿Cómo la creas?",
+      "options": [{"id":"a","text":"CALENDARAUTO y especificar las fechas"},{"id":"b","text":"CALENDAR y especificar las fechas"},{"id":"c","text":"CALENDAR con MIN y MAX para las fechas"},{"id":"d","text":"CALENDARAUTO con MIN y MAX"}],
+      "correct": ["c"],
+      "explanation": {"why": "`CALENDAR(MIN(Fact[Date]), MAX(Fact[Date]))` crea las fechas exactamente entre el mínimo y el máximo de la tabla de hechos.", "whyNot": {"a":"CALENDARAUTO escanea TODO el modelo automáticamente; no se le pasan fechas.","b":"CALENDAR necesita un inicio y fin: usar MIN/MAX es lo que lo ata al rango del hecho.","d":"CALENDARAUTO no acepta MIN/MAX."}},
+      "sourceUrl": "https://learn.microsoft.com/dax/calendar-function-dax", "tags": ["CALENDAR","date table"]
+    },
+    {
+      "id": "cr-18", "domain": "model", "objective": "Diseñar el modelo", "subObjective": "Propiedades de tabla/columna", "type": "multi", "difficulty": 2,
+      "stem": "¿Qué componentes de Power BI puedes usar para configurar **propiedades de columna y tabla** del modelo? Marca todas.",
+      "options": [{"id":"a","text":"El editor de Power Query"},{"id":"b","text":"La vista de modelo (Model view)"},{"id":"c","text":"El panel de visualizaciones"},{"id":"d","text":"El editor avanzado"}],
+      "correct": ["a","b"],
+      "explanation": {"why": "En **Model view** configuras propiedades del modelo (formato, categoría de datos, ordenar por columna, resumen). En el **editor de Power Query** defines tipos de datos y nombres de columna.", "whyNot": {"c":"El panel de visualizaciones es para dar formato a los visuales del reporte.","d":"El editor avanzado solo muestra código M."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/transform-model/desktop-column-properties", "tags": ["propiedades","model view","power query"]
+    },
+    {
+      "id": "cr-19", "domain": "manage", "objective": "Seguridad", "subObjective": "Validar RLS", "type": "single", "difficulty": 2,
+      "stem": "Implementaste seguridad por rol (RLS) para el rol **Salespersons**. ¿Cómo validas que funciona?",
+      "options": [{"id":"a","text":"Agregar una columna condicional a la tabla Salesperson en Power Query"},{"id":"b","text":"Crear un parámetro what-if en la vista de reporte"},{"id":"c","text":"Agregar un filtro con expresión DAX a la tabla Salesperson"},{"id":"d","text":"Activar la función 'Ver como' (View as) en la vista de reporte"}],
+      "correct": ["d"],
+      "explanation": {"why": "**View as (Ver como roles)** en Desktop simula lo que verá un usuario de ese rol, para validar el RLS sin publicar.", "whyNot": {"a":"Una columna condicional no prueba la seguridad.","b":"Un what-if es para análisis de escenarios, no para RLS.","c":"Un filtro DAX no valida el rol."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/enterprise/service-admin-rls", "tags": ["RLS","view as","seguridad"]
+    },
+    {
+      "id": "cr-20", "domain": "model", "objective": "Cálculos DAX", "subObjective": "Medidas", "type": "multi", "difficulty": 2,
+      "stem": "¿Cuáles afirmaciones sobre **Medidas** en Power BI son verdaderas? Marca todas.",
+      "options": [{"id":"a","text":"Las medidas pueden referenciar columnas directamente (sin agregación)"},{"id":"b","text":"Las medidas solo se crean con DAX en Power BI"},{"id":"c","text":"Las medidas son cálculos dinámicos que no ocupan espacio en el modelo"},{"id":"d","text":"Las medidas pueden referenciar otras medidas"}],
+      "correct": ["b","c","d"],
+      "explanation": {"why": "Las medidas se escriben en **DAX**, se calculan al vuelo (no se almacenan, no pesan en el modelo) y pueden **reutilizar otras medidas**.", "whyNot": {"a":"Falso: dentro de una medida una columna debe ir envuelta en una agregación (SUM, AVERAGE, un iterador...), no 'directamente'."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/transform-model/desktop-measures", "tags": ["medidas","DAX"]
+    },
+    {
+      "id": "cr-21", "domain": "model", "objective": "Cálculos DAX", "subObjective": "FILTER + CALCULATE", "type": "single", "difficulty": 3,
+      "stem": "Quieres el total de ventas por categoría, pero mostrando **solo categorías con ventas > $20K**. ¿Qué combinación de DAX usas?",
+      "options": [{"id":"a","text":"FILTER y SUMX"},{"id":"b","text":"FILTER y SUM"},{"id":"c","text":"SUM y CALCULATE"},{"id":"d","text":"FILTER y CALCULATE"}],
+      "correct": ["d"],
+      "explanation": {"why": "**CALCULATE** aplica el contexto de filtro y **FILTER** define la condición sobre la categoría: `CALCULATE(SUM(Sales[Amount]), FILTER(Product, [TotalSales] > 20000))`.", "whyNot": {"a":"SUMX itera pero no aplica el filtro condicional por categoría sin CALCULATE.","b":"FILTER necesita CALCULATE para modificar el contexto; SUM solo no basta.","c":"CALCULATE sin FILTER no impone la condición > 20K por categoría."}},
+      "sourceUrl": "https://learn.microsoft.com/dax/calculate-function-dax", "tags": ["CALCULATE","FILTER"]
+    },
+    {
+      "id": "cr-22", "domain": "model", "objective": "Cálculos DAX", "subObjective": "Semi-aditivas", "type": "single", "difficulty": 3,
+      "stem": "`Current Inventory = CALCULATE(SUM('Warehouse'[Inventory Count]))`. Debes devolver solo el inventario **actual** (no la suma de todo) y además **excluir festivos y fines de semana**. ¿Qué función agregas?",
+      "options": [{"id":"a","text":"CALENDARAUTO"},{"id":"b","text":"LASTDATE"},{"id":"c","text":"LASTNONBLANK"},{"id":"d","text":"DISTINCTCOUNT"}],
+      "correct": ["c"],
+      "explanation": {"why": "**LASTNONBLANK** devuelve la última fecha **con datos**. Como festivos y fines de semana no tienen registros de inventario, salta esos días y toma el último día hábil con valor.", "whyNot": {"a":"CALENDARAUTO crea una tabla de fechas, no selecciona el valor actual.","b":"LASTDATE tomaría la última fecha del calendario aunque esté en blanco (un domingo/festivo).","d":"DISTINCTCOUNT cuenta valores únicos, no da el inventario actual."}},
+      "sourceUrl": "https://learn.microsoft.com/dax/lastnonblank-function-dax", "tags": ["semi-aditiva","LASTNONBLANK"]
+    },
+    {
+      "id": "cr-23", "domain": "model", "objective": "Cálculos DAX", "subObjective": "Inteligencia de tiempo", "type": "multi", "difficulty": 2,
+      "stem": "Quieres las visitas de urgencias de los **últimos 30 días**. ¿Qué DOS funciones DAX puedes usar? Marca todas.",
+      "options": [{"id":"a","text":"DATESINPERIOD"},{"id":"b","text":"TOTALYTD"},{"id":"c","text":"SAMEPERIODLASTMONTH"},{"id":"d","text":"DATESBETWEEN"}],
+      "correct": ["a","d"],
+      "explanation": {"why": "**DATESINPERIOD** (fecha ancla, -30, DAY) y **DATESBETWEEN** (inicio y fin explícitos) devuelven el rango de los últimos 30 días.", "whyNot": {"b":"TOTALYTD acumula desde el inicio del año.","c":"SAMEPERIODLASTMONTH no existe tal cual / no da 'últimos 30 días'."}},
+      "sourceUrl": "https://learn.microsoft.com/dax/datesinperiod-function-dax", "tags": ["DATESINPERIOD","DATESBETWEEN","time intelligence"]
+    },
+    {
+      "id": "cr-24", "domain": "model", "objective": "Cálculos DAX", "subObjective": "Quick measures", "type": "single", "difficulty": 1,
+      "stem": "Verdadero o Falso: No puedes crear quick measures en Power BI **Service** porque solo Desktop las soporta.",
+      "options": [{"id":"a","text":"Verdadero"},{"id":"b","text":"Falso"}],
+      "correct": ["b"],
+      "explanation": {"why": "**Falso.** Las quick measures también se pueden crear en el **Power BI Service** al editar un reporte, no solo en Desktop.", "whyNot": {"a":"Incorrecto: el servicio sí permite quick measures."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/transform-model/desktop-quick-measures", "tags": ["quick measures","servicio"]
+    },
+    {
+      "id": "cr-25", "domain": "model", "objective": "Diseñar el modelo", "subObjective": "Medidas vs columnas", "type": "single", "difficulty": 2,
+      "stem": "¿Cuál es el beneficio de usar **medidas** en vez de **columnas calculadas**?",
+      "options": [{"id":"a","text":"Las medidas sirven para transformar datos"},{"id":"b","text":"Las medidas se usan dentro de columnas calculadas para cálculos complejos"},{"id":"c","text":"Las medidas son cálculos dinámicos y no se almacenan en el modelo"},{"id":"d","text":"Las medidas ayudan en la carga de datos"}],
+      "correct": ["c"],
+      "explanation": {"why": "Las **medidas** se calculan al vuelo según el contexto del visual y **no ocupan memoria**; las columnas calculadas se materializan y pesan en el modelo.", "whyNot": {"a":"Transformar es de Power Query.","b":"No se usan medidas dentro de columnas calculadas.","d":"No intervienen en la carga."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/transform-model/desktop-measures", "tags": ["medidas","columnas calculadas"]
+    },
+    {
+      "id": "cr-26", "domain": "model", "objective": "Optimizar el rendimiento", "subObjective": "Agregaciones", "type": "single", "difficulty": 2,
+      "stem": "¿Qué función de Power BI almacena datos **pre-agregados** para mejorar el rendimiento con un dataset de **DirectQuery**?",
+      "options": [{"id":"a","text":"Tablas de agregación (Aggregated tables)"},{"id":"b","text":"Columnas calculadas DAX"},{"id":"c","text":"Tablas calculadas DAX"},{"id":"d","text":"Medidas DAX"}],
+      "correct": ["a"],
+      "explanation": {"why": "Las **tablas de agregación** guardan resúmenes en memoria (Import) sobre un origen DirectQuery; Power BI responde desde la agregación cuando puede, acelerando las consultas.", "whyNot": {"b":"Una columna calculada no pre-agrega a nivel de consulta.","c":"Una tabla calculada no es el mecanismo de agregaciones de DirectQuery.","d":"Las medidas calculan al vuelo, no almacenan pre-agregados."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/transform-model/aggregations-advanced", "tags": ["agregaciones","DirectQuery"]
+    },
+    {
+      "id": "cr-27", "domain": "model", "objective": "Optimizar el rendimiento", "subObjective": "Quitar columnas", "type": "multi", "difficulty": 2,
+      "stem": "¿Qué beneficios de rendimiento da **quitar columnas innecesarias** del modelo? Marca todas.",
+      "options": [{"id":"a","text":"Aumenta la velocidad de actualización"},{"id":"b","text":"Reduce el tiempo de carga de las páginas del reporte"},{"id":"c","text":"Reduce el tamaño del modelo"},{"id":"d","text":"Mejora el rendimiento de DAX"}],
+      "correct": ["a","b","c","d"],
+      "explanation": {"why": "Menos columnas = **modelo más pequeño**, **refresco más rápido** (menos datos que traer), **DAX más eficiente** (tablas más ligeras) y **páginas que cargan más rápido**. Todos son beneficios reales.", "whyNot": {}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/guidance/import-modeling-data-reduction", "tags": ["optimización","columnas"]
+    },
+    {
+      "id": "cr-28", "domain": "visualize", "objective": "Optimizar", "subObjective": "Performance analyzer", "type": "single", "difficulty": 2,
+      "stem": "Los vendedores se quejan de que el reporte tarda en cada interacción. Grabaste el **Performance analyzer**. ¿Cómo te ayudan los resultados?",
+      "options": [{"id":"a","text":"Recomiendan la frecuencia de actualización"},{"id":"b","text":"Sugieren reemplazar los elementos visuales"},{"id":"c","text":"Recomiendan reducir el tamaño de los datos"},{"id":"d","text":"Muestran el impacto de cada interacción en los elementos (tiempos) para optimizar"}],
+      "correct": ["d"],
+      "explanation": {"why": "El **Performance analyzer** mide el tiempo de cada visual (consulta DAX, render, otros) en cada interacción, para que identifiques y optimices los más lentos.", "whyNot": {"a":"No recomienda frecuencia de refresco.","b":"No sugiere reemplazos automáticamente.","c":"Te da mediciones, no una recomendación directa de 'reducir datos'."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/create-reports/desktop-performance-analyzer", "tags": ["performance analyzer"]
+    },
+    {
+      "id": "cr-29", "domain": "visualize", "objective": "Crear reportes", "subObjective": "Elegir visual", "type": "single", "difficulty": 1,
+      "stem": "Quieres visualizar la relación entre **órdenes recibidas** y **órdenes enviadas** por categoría e **identificar outliers** (puntos alejados del grupo). ¿Qué visual eliges?",
+      "options": [{"id":"a","text":"Card"},{"id":"b","text":"Treemap"},{"id":"c","text":"Scatter plot (dispersión)"},{"id":"d","text":"Gauge"}],
+      "correct": ["c"],
+      "explanation": {"why": "El **gráfico de dispersión** cruza dos medidas en los ejes X/Y y muestra los **outliers** separados de la nube de puntos.", "whyNot": {"a":"Card muestra un solo número.","b":"Treemap muestra proporciones jerárquicas.","d":"Gauge mide un valor contra un objetivo."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-scatter", "tags": ["scatter","outliers"]
+    },
+    {
+      "id": "cr-30", "domain": "prepare", "objective": "Obtener datos", "subObjective": "Python en Power BI", "type": "multi", "difficulty": 2,
+      "stem": "¿De qué formas puedes usar **Python** en Power BI? Marca todas.",
+      "options": [{"id":"a","text":"Transformaciones de datos complejas"},{"id":"b","text":"Optimizar el reporte"},{"id":"c","text":"Crear un modelo de datos funcional"},{"id":"d","text":"Obtener datos de los orígenes"},{"id":"e","text":"Crear visualizaciones personalizadas"}],
+      "correct": ["a","d","e"],
+      "explanation": {"why": "Python sirve para: **obtener datos** (conector de script Python), **transformaciones complejas** (script en Power Query) y **visuales personalizados** (Python visual).", "whyNot": {"b":"Python no 'optimiza' el reporte.","c":"No crea el modelo de datos."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/connect-data/desktop-python-scripts", "tags": ["Python"]
+    },
+    {
+      "id": "cr-31", "domain": "visualize", "objective": "Crear reportes", "subObjective": "Formato condicional", "type": "single", "difficulty": 1,
+      "stem": "En un visual de **Tabla** quieres pintar en **rojo** el fondo de la columna de margen cuando esté por debajo de un límite, con **mínimo esfuerzo**. ¿Cómo?",
+      "options": [{"id":"a","text":"Formato de color de fondo desde 'Format visual'"},{"id":"b","text":"Formato condicional (Conditional formatting)"},{"id":"c","text":"Definir medidas DAX para cada color"},{"id":"d","text":"Cambiar el color desde el panel de Tema"}],
+      "correct": ["b"],
+      "explanation": {"why": "El **formato condicional** aplica color de fondo por reglas/valores sin código, justo para 'rojo si margen < límite'.", "whyNot": {"a":"El color de fondo fijo no reacciona al valor.","c":"Medidas DAX por color es mucho más esfuerzo.","d":"El tema aplica colores globales, no por regla de una columna."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/create-reports/desktop-conditional-table-formatting", "tags": ["formato condicional","tabla"]
+    },
+    {
+      "id": "cr-32", "domain": "visualize", "objective": "Crear reportes", "subObjective": "Muchos elementos + slicer", "type": "single", "difficulty": 2,
+      "stem": "Reporte con **más de 20 vendedores** y necesitas ver las ventas **por mes**. ¿Qué haces?",
+      "options": [{"id":"a","text":"Column chart con la jerarquía de Fecha en el eje X y un Slicer desplegable de vendedores"},{"id":"b","text":"Column chart con el mes en el eje X"},{"id":"c","text":"Bar chart con el vendedor en el eje Y"},{"id":"d","text":"Column chart con vendedores en el eje X y un Slicer de jerarquía"}],
+      "correct": ["a"],
+      "explanation": {"why": "20+ vendedores no caben legibles en un eje. Pones la **Fecha (mes) en el eje** y filtras el vendedor con un **slicer desplegable**.", "whyNot": {"b":"Sin forma de elegir vendedor.","c":"20+ vendedores en el eje satura.","d":"Pone a los vendedores en el eje (saturado) en vez del mes."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-slicers", "tags": ["slicer","column chart"]
+    },
+    {
+      "id": "cr-33", "domain": "visualize", "objective": "Crear reportes", "subObjective": "Paginados", "type": "single", "difficulty": 1,
+      "stem": "¿Cuándo eliges un **reporte paginado** en vez de uno interactivo?",
+      "options": [{"id":"a","text":"Al diseñar para móviles"},{"id":"b","text":"Para consultas ad-hoc"},{"id":"c","text":"Para análisis en tiempo real"},{"id":"d","text":"Cuando necesitas imprimir el reporte en formato tabular"}],
+      "correct": ["d"],
+      "explanation": {"why": "Los **paginados** son 'pixel-perfect', pensados para **imprimir/exportar** tablas largas que abarcan muchas páginas (facturas, listados).", "whyNot": {"a":"Los interactivos tienen diseño móvil.","b":"Ad-hoc encaja mejor con interactivo/Q&A.","c":"Tiempo real es de dashboards interactivos."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/paginated-reports/paginated-reports-report-builder-power-bi", "tags": ["paginados","imprimir"]
+    },
+    {
+      "id": "cr-34", "domain": "visualize", "objective": "Analizar", "subObjective": "Bins (agrupar)", "type": "multi", "difficulty": 1,
+      "stem": "¿Qué **tipos de dato** permiten crear **Bins** (agrupaciones por rango)? Marca todas.",
+      "options": [{"id":"a","text":"Numérico"},{"id":"b","text":"Texto"},{"id":"c","text":"Boolean"},{"id":"d","text":"Binary"},{"id":"e","text":"Fecha/hora"}],
+      "correct": ["a","e"],
+      "explanation": {"why": "Los **bins** agrupan por rangos, así que requieren datos **continuos**: numéricos y de fecha/hora.", "whyNot": {"b":"El texto se agrupa por lista, no en bins por rango.","c":"Boolean es verdadero/falso, sin rango.","d":"Binary no se agrupa en bins."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/create-reports/desktop-grouping-and-binning", "tags": ["bins","agrupar"]
+    },
+    {
+      "id": "cr-35", "domain": "visualize", "objective": "Crear reportes", "subObjective": "Jerarquías", "type": "single", "difficulty": 1,
+      "stem": "¿Qué tipos de campo puedes usar para crear una **jerarquía** y permitir drill-down?",
+      "options": [{"id":"a","text":"Solo valores numéricos"},{"id":"b","text":"Solo campos de fecha/hora"},{"id":"c","text":"Solo texto"},{"id":"d","text":"Tanto campos categóricos como numéricos"}],
+      "correct": ["d"],
+      "explanation": {"why": "Puedes combinar campos **categóricos y numéricos** para armar la jerarquía y hacer drill-down (p. ej. Año › Trimestre › Mes, o Categoría › Subcategoría).", "whyNot": {"a":"No solo numéricos.","b":"No solo fechas.","c":"No solo texto."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/create-reports/desktop-inline-hierarchy-labels", "tags": ["jerarquía","drill-down"]
+    },
+    {
+      "id": "cr-36", "domain": "visualize", "objective": "Mejorar usabilidad", "subObjective": "Limpiar slicers", "type": "single", "difficulty": 1,
+      "stem": "El reporte tiene varios **slicers** y un usuario nuevo no ve todo por selecciones activas. ¿Qué haces para mejorar la experiencia?",
+      "options": [{"id":"a","text":"Agregar un Botón para limpiar todos los slicers"},{"id":"b","text":"Duplicar la página y quitar los slicers de la copia"},{"id":"c","text":"Agregar un Bookmark"}],
+      "correct": ["a"],
+      "explanation": {"why": "Un **Botón con acción 'Clear all slicers'** restablece todos los filtros de un clic, dejando ver todos los datos.", "whyNot": {"b":"Duplicar la página es redundante y confuso.","c":"Un bookmark guarda un estado, pero el botón 'limpiar slicers' es la solución directa y mínima."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/create-reports/desktop-buttons", "tags": ["slicers","botón","limpiar"]
+    },
+    {
+      "id": "cr-37", "domain": "model", "objective": "Cálculos DAX", "subObjective": "PATH / jerarquías padre-hijo", "type": "single", "difficulty": 2,
+      "stem": "Cada empleado reporta a **varios managers**. ¿Cómo maneja esto la función **PATH** de DAX?",
+      "options": [{"id":"a","text":"Crea una ruta separada por cada relación empleado-manager"},{"id":"b","text":"PATH no puede manejar múltiples relaciones de reporte"},{"id":"c","text":"Concatena todas las rutas de cada manager"},{"id":"d","text":"Elige la ruta más corta"}],
+      "correct": ["b"],
+      "explanation": {"why": "**PATH** asume una jerarquía **padre-hijo con un solo padre** por nodo. Si un empleado tiene varios managers (varios padres), PATH no puede resolverlo.", "whyNot": {"a":"No genera rutas múltiples.","c":"No concatena rutas de varios padres.","d":"No elige la más corta."}},
+      "sourceUrl": "https://learn.microsoft.com/dax/path-function-dax", "tags": ["PATH","padre-hijo"]
+    },
+    {
+      "id": "cr-38", "domain": "manage", "objective": "Compartir", "subObjective": "Analyze in Excel", "type": "single", "difficulty": 1,
+      "stem": "Verdadero o Falso: Con una conexión en vivo, Power BI permite **Analyze in Excel** para exportar datos **actualizables** de Power BI a Excel.",
+      "options": [{"id":"a","text":"Verdadero"},{"id":"b","text":"Falso"}],
+      "correct": ["a"],
+      "explanation": {"why": "**Verdadero.** Analyze in Excel crea una conexión en vivo al modelo: tablas dinámicas en Excel que se **refrescan** contra el dataset de Power BI.", "whyNot": {"b":"Incorrecto: sí es una conexión en vivo y actualizable."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/collaborate-share/service-analyze-in-excel", "tags": ["Analyze in Excel"]
+    },
+    {
+      "id": "cr-39", "domain": "visualize", "objective": "Mejorar usabilidad", "subObjective": "Tooltips personalizados", "type": "single", "difficulty": 2,
+      "stem": "Column chart de Ventas por País. Al pasar el cursor, el tooltip muestra ventas y país. ¿Cómo muestras el **desglose por categoría** dentro del mismo país?",
+      "options": [{"id":"a","text":"Agregar un visual aparte con el desglose por categoría"},{"id":"b","text":"Agregar un slicer de categoría"},{"id":"c","text":"Crear una página por categoría"},{"id":"d","text":"Agregar un visual de desglose por categoría en un Tooltip"}],
+      "correct": ["d"],
+      "explanation": {"why": "Un **tooltip de página** con un visual de desglose por categoría aparece al pasar el cursor sobre cada país, mostrando su detalle sin salir del gráfico.", "whyNot": {"a":"Un visual aparte no es contextual al país.","b":"Un slicer cambia todo el reporte, no muestra el desglose en hover.","c":"Una página por categoría es inmanejable."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/create-reports/desktop-tooltips", "tags": ["tooltip","desglose"]
+    },
+    {
+      "id": "cr-40", "domain": "visualize", "objective": "Analizar", "subObjective": "Feature Analyze", "type": "single", "difficulty": 2,
+      "stem": "En un Waterfall en el servicio, seleccionas el **primer punto** y la opción **Analyze** no aparece. ¿Por qué?",
+      "options": [{"id":"a","text":"La función Analyze no se puede usar en el primer punto del visual"},{"id":"b","text":"Analyze solo funciona en Desktop"},{"id":"c","text":"El Waterfall no soporta Analyze"}],
+      "correct": ["a"],
+      "explanation": {"why": "Analyze (explicar el aumento/disminución) compara un punto con el **anterior**. El primer punto no tiene punto previo con qué comparar, por eso no aparece.", "whyNot": {"b":"Analyze también está en el servicio.","c":"El Waterfall sí soporta Analyze (salvo en el primer punto)."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-waterfall-charts", "tags": ["analyze","waterfall"]
+    },
+    {
+      "id": "cr-41", "domain": "visualize", "objective": "Analizar", "subObjective": "Q&A visual", "type": "single", "difficulty": 1,
+      "stem": "Verdadero o Falso: En Power BI Desktop puedes **convertir un visual de Q&A** en un visual estándar con formato completo en el lienzo.",
+      "options": [{"id":"a","text":"Verdadero"},{"id":"b","text":"Falso"}],
+      "correct": ["a"],
+      "explanation": {"why": "**Verdadero.** El resultado de un visual de Q&A se puede convertir en un visual estándar (con el ícono de convertir) y luego darle formato normal.", "whyNot": {"b":"Incorrecto: sí se puede convertir."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/natural-language/q-and-a-intro", "tags": ["Q&A","convertir visual"]
+    },
+    {
+      "id": "cr-42", "domain": "visualize", "objective": "Analizar", "subObjective": "Anomaly detection", "type": "multi", "difficulty": 2,
+      "stem": "Anomaly detection: ¿qué **NO** soporta? Marca todas.",
+      "options": [{"id":"a","text":"No soporta gráficos de líneas"},{"id":"b","text":"No soporta DirectQuery"},{"id":"c","text":"No se puede usar drill down"},{"id":"d","text":"No soporta conexión en vivo (live connection)"}],
+      "correct": ["b","c","d"],
+      "explanation": {"why": "Anomaly detection NO funciona con **DirectQuery**, **conexión en vivo** ni **drill down**.", "whyNot": {"a":"Falso al revés: anomaly detection SOLO existe en gráficos de LÍNEAS; los soporta, no al contrario."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-anomaly-detection", "tags": ["anomaly detection"]
+    },
+    {
+      "id": "cr-43", "domain": "manage", "objective": "Administrar workspaces", "subObjective": "Roles / menor privilegio", "type": "single", "difficulty": 2,
+      "stem": "Necesitas delegar la tarea de **programar actualizaciones** en un workspace, con el **mínimo privilegio**. ¿Qué rol asignas?",
+      "options": [{"id":"a","text":"Contributor"},{"id":"b","text":"Viewer"},{"id":"c","text":"Member"},{"id":"d","text":"Admin"}],
+      "correct": ["a"],
+      "explanation": {"why": "**Contributor** puede publicar y administrar datasets (incluido programar refresco) — el rol más bajo que cumple la tarea.", "whyNot": {"b":"Viewer solo lee, no puede gestionar refresco.","c":"Member puede, pero da más permisos de los necesarios.","d":"Admin es el máximo; viola el menor privilegio."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/collaborate-share/service-roles-new-workspaces", "tags": ["roles","contributor","menor privilegio"]
+    },
+    {
+      "id": "cr-44", "domain": "manage", "objective": "Administrar workspaces", "subObjective": "Workspace OneDrive", "type": "single", "difficulty": 2,
+      "stem": "Al crear un workspace quieres configurar el **grupo de Microsoft 365** cuya biblioteca de documentos de SharePoint Online esté disponible para los usuarios del workspace. ¿Qué configuras?",
+      "options": [{"id":"a","text":"License mode"},{"id":"b","text":"Workspace OneDrive"},{"id":"c","text":"Permitir a contributors actualizar la app"},{"id":"d","text":"Desarrollar una template app"}],
+      "correct": ["b"],
+      "explanation": {"why": "**Workspace OneDrive** vincula el grupo de Microsoft 365 cuya biblioteca de SharePoint Online queda disponible para el workspace.", "whyNot": {"a":"License mode define capacidad/licencia, no el grupo M365.","c":"Es sobre permisos de la app.","d":"Las template apps son otra cosa."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/collaborate-share/service-create-the-new-workspaces", "tags": ["workspace OneDrive","M365"]
+    },
+    {
+      "id": "cr-45", "domain": "manage", "objective": "Administrar", "subObjective": "Alertas / streaming", "type": "single", "difficulty": 2,
+      "stem": "Verdadero o Falso: En un dashboard con un tile de **dataset de streaming en vivo**, Power BI **no** permite configurar alertas.",
+      "options": [{"id":"a","text":"Verdadero"},{"id":"b","text":"Falso"}],
+      "correct": ["a"],
+      "explanation": {"why": "**Verdadero.** Las alertas de datos funcionan en tiles de KPI, Card y Gauge anclados de reportes, pero **no** sobre tiles de datasets de streaming en vivo.", "whyNot": {"b":"Incorrecto: el streaming en vivo no admite alertas de datos."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/create-reports/service-set-data-alerts", "tags": ["alertas","streaming"]
+    },
+    {
+      "id": "cr-46", "domain": "manage", "objective": "Compartir", "subObjective": "Suscripciones externas", "type": "single", "difficulty": 3,
+      "stem": "Verdadero o Falso: Solo puedes suscribir a **usuarios externos** a un reporte/dashboard si está en **capacidad Premium**.",
+      "options": [{"id":"a","text":"Verdadero"},{"id":"b","text":"Falso"}],
+      "correct": ["b"],
+      "explanation": {"why": "**Falso.** Las suscripciones no son exclusivas de Premium; con licencias Pro también es posible suscribir a otros usuarios. (⚠️ Tema con matices de licenciamiento: confírmalo con la lectura del curso.)", "whyNot": {"a":"Demasiado absoluto: no es 'solo Premium'."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/collaborate-share/end-user-subscribe", "tags": ["suscripciones","premium"]
+    },
+    {
+      "id": "cr-47", "domain": "manage", "objective": "Administrar", "subObjective": "Lineage", "type": "single", "difficulty": 1,
+      "stem": "¿Qué función del Power BI Service usas para **diagnosticar el flujo de datos** del origen al destino?",
+      "options": [{"id":"a","text":"Vista de linaje (Lineage view)"},{"id":"b","text":"Reporte de métricas de uso"},{"id":"c","text":"Quick insights"},{"id":"d","text":"Query caching"}],
+      "correct": ["a"],
+      "explanation": {"why": "La **Lineage view** del workspace muestra el flujo origen → dataflow → dataset → reporte → dashboard, ideal para rastrear dependencias y problemas.", "whyNot": {"b":"Usage metrics mide consumo del reporte, no el flujo de datos.","c":"Quick insights busca patrones.","d":"Query caching acelera, no diagnostica el flujo."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/collaborate-share/service-data-lineage", "tags": ["lineage","diagnóstico"]
+    },
+    {
+      "id": "cr-48", "domain": "manage", "objective": "Administrar", "subObjective": "Gateways", "type": "single", "difficulty": 2,
+      "stem": "Debes decidir entre gateway **personal** y **enterprise**. ¿Qué factor influye en la decisión?",
+      "options": [{"id":"a","text":"El número de usuarios y la necesidad de gestión centralizada"},{"id":"b","text":"Ambos gateways dan las mismas funciones"},{"id":"c","text":"El tipo de orígenes (SQL, SharePoint)"},{"id":"d","text":"La ubicación física de los centros de datos"}],
+      "correct": ["a"],
+      "explanation": {"why": "El gateway **enterprise (standard)** es para **varios usuarios y gestión centralizada**; el **personal** es de un solo usuario. Esa es la decisión clave.", "whyNot": {"b":"Falso: no dan lo mismo (el personal no comparte ni centraliza).","c":"Ambos soportan muchos orígenes.","d":"La ubicación no define el tipo de gateway."}},
+      "sourceUrl": "https://learn.microsoft.com/data-integration/gateway/service-gateway-onprem", "tags": ["gateway","enterprise","personal"]
+    },
+    {
+      "id": "cr-49", "domain": "manage", "objective": "Administrar", "subObjective": "Refresco programado", "type": "multi", "difficulty": 2,
+      "stem": "Modelo Import desde SQL on-prem con **refresco programado**. ¿Qué ocurre tras cada refresco? Marca todas.",
+      "options": [{"id":"a","text":"Se refrescan los visuales del reporte"},{"id":"b","text":"Se refrescan las cachés de consulta"},{"id":"c","text":"Se muestra el refresco de esquema (cambios de estructura)"},{"id":"d","text":"Se refrescan los datos desde el origen"},{"id":"e","text":"Se refrescan las consultas que llenan los visuales"}],
+      "correct": ["d","e"],
+      "explanation": {"why": "El refresco programado trae **datos nuevos del origen** y re-ejecuta las **consultas que pueblan los visuales**.", "whyNot": {"a":"Trampa: los visuales se re-dibujan al ABRIR el reporte; el refresco no 'refresca visuales' por sí mismo.","b":"Las cachés de consulta son otra función (Premium), no parte del refresco Import estándar.","c":"El refresco NO actualiza el esquema (columnas/tablas nuevas requieren editar en Desktop y republicar)."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/connect-data/refresh-data", "tags": ["refresco","scheduled refresh"]
+    },
+    {
+      "id": "cr-50", "domain": "manage", "objective": "Seguridad", "subObjective": "Sensitivity labels", "type": "multi", "difficulty": 1,
+      "stem": "¿Cuáles de estas son **etiquetas de confidencialidad (sensitivity labels)** en Power BI? Marca todas.",
+      "options": [{"id":"a","text":"Highly confidential"},{"id":"b","text":"Personal"},{"id":"c","text":"Confidential"},{"id":"d","text":"Certified"}],
+      "correct": ["a","b","c"],
+      "explanation": {"why": "Las sensitivity labels típicas son **Personal, Public, General, Confidential y Highly confidential** (vienen de Microsoft Purview).", "whyNot": {"d":"'Certified' es un **endorsement** (promover/certificar contenido), NO una etiqueta de confidencialidad."}},
+      "sourceUrl": "https://learn.microsoft.com/power-bi/enterprise/service-security-sensitivity-label-overview", "tags": ["sensitivity labels","certified"]
+    }
+  ]
+}
