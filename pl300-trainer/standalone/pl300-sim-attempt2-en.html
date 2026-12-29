@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-300 · Practice Simulation (Attempt 2) — 50 questions explained</title>
+<meta name="claude:search" content="Interactive simulation of the Microsoft PL-300 (Power BI Data Analyst) practice assessment, attempt 2: 50 questions in English, one per screen, with selectable options, a Check button with instant feedback, a detailed explanation of why each answer is correct, and inline SVG diagrams illustrating Power BI concepts (star schema, Group By, Unpivot/Pivot/Transpose, Dual storage mode, column profiling, Key influencers, funnel, scatter, treemap, bins, RLS, bookmarks). Gives a per-section score at the end.">
+<style>
+  :root{
+    --bg:#f4efe7;--paper:#fbf8f2;--ink:#241f1a;--ink-soft:#6b6257;--line:#e2d9cb;
+    --accent:#b5651d;--accent-ink:#8a4d14;--blue:#2f5d8a;--good:#2e7d4f;--bad:#b23b3b;--amber:#c98a1a;
+    --shadow:0 1px 2px rgba(60,45,25,.06),0 6px 20px rgba(60,45,25,.06);
+  }
+  [data-theme="dark"]{--bg:#17140f;--paper:#201b15;--ink:#f0e9df;--ink-soft:#a99e8e;--line:#352c22;
+    --accent:#e0923f;--accent-ink:#edb063;--blue:#7fb0e0;--good:#5cc389;--bad:#e77;--amber:#e0b24f;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#17140f;--paper:#201b15;--ink:#f0e9df;--ink-soft:#a99e8e;--line:#352c22;
+    --accent:#e0923f;--accent-ink:#edb063;--blue:#7fb0e0;--good:#5cc389;--bad:#e77;--amber:#e0b24f;}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:780px;margin:0 auto;padding:18px 16px 70px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700}
+  h1{font-size:25px;margin:6px 0 2px;letter-spacing:-.02em}
+  h2{font-size:19px;margin:22px 0 8px}
+  p.sub{color:var(--ink-soft);margin:6px 0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin:12px 0}
+  .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .theme{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);white-space:nowrap}
+  .pill.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+  .pill.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+  .pill.blue{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+  .pill.amber{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+  .bar{height:7px;border-radius:999px;background:var(--line);overflow:hidden}
+  .bar>span{display:block;height:100%;background:var(--accent)}
+  .qhead{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:9px}
+  .qn{font-weight:800;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-width:46px;text-align:center;padding:2px 6px}
+  .ask{font-size:16.5px;font-weight:600;margin:2px 0 12px}
+  button{font:inherit}
+  .optbtn{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14.5px;cursor:pointer}
+  .optbtn:hover{border-color:var(--accent)}
+  .optbtn.sel{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 26%,transparent)}
+  .optbtn.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper));font-weight:600}
+  .optbtn.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+  .optbtn .k{display:inline-block;width:20px;font-weight:700;color:var(--ink-soft)}
+  .diag{width:100%;max-width:420px;height:auto;display:block;margin:4px auto 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+  .diag text{font:11px ui-sans-serif,system-ui,sans-serif;fill:var(--ink)}
+  .diag .dt{font-weight:700} .diag .dl{fill:var(--ink-soft);font-size:10px}
+  .diag .ddim{fill:color-mix(in srgb,var(--blue) 12%,var(--paper));stroke:var(--blue);stroke-width:1.2}
+  .diag .dfact{fill:color-mix(in srgb,var(--accent) 14%,var(--paper));stroke:var(--accent);stroke-width:1.4}
+  .diag .drel{stroke:var(--ink-soft);stroke-width:1.4}
+  .diag .box{fill:var(--paper);stroke:var(--line);stroke-width:1}
+  .diag .hi{fill:color-mix(in srgb,var(--accent) 18%,var(--paper));stroke:var(--accent);stroke-width:1.4}
+  .diag .gd{fill:color-mix(in srgb,var(--good) 16%,var(--paper));stroke:var(--good);stroke-width:1.3}
+  .expl{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;display:none}
+  .expl.show{display:block}
+  .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .lab.good{color:var(--good)} .lab.why{color:var(--accent-ink);margin-top:2px}
+  .why{font-size:14.5px}
+  .btnrow{display:flex;gap:10px;align-items:center;margin-top:16px}
+  .btn{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer}
+  .btn.dark{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .spacer{flex:1}
+  code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px}
+  ul{margin:6px 0;padding-left:20px} li{margin:5px 0;font-size:14px}
+  .seclist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .res{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .warn{border-left:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--paper))}
+  .mini{font-size:13px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toprow">
+    <div><div class="eyebrow">Microsoft PL-300 · Practice Assessment · Attempt 2</div>
+      <h1>Simulation: answer it yourself</h1></div>
+    <button class="theme" id="theme">◐ Theme</button>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+/* ---------- diagrams (SVG) ---------- */
+const D={
+star:`<svg class="diag" viewBox="0 0 360 185" role="img" aria-label="Star schema">
+  <rect class="ddim" x="22" y="18" width="92" height="34" rx="6"/><text class="dt" x="68" y="39" text-anchor="middle">Product (dim)</text>
+  <rect class="ddim" x="246" y="18" width="92" height="34" rx="6"/><text class="dt" x="292" y="39" text-anchor="middle">Customer (dim)</text>
+  <rect class="ddim" x="134" y="138" width="92" height="34" rx="6"/><text class="dt" x="180" y="159" text-anchor="middle">Date (dim)</text>
+  <rect class="dfact" x="132" y="78" width="96" height="40" rx="6"/><text class="dt" x="180" y="102" text-anchor="middle">Sales (fact)</text>
+  <line class="drel" x1="110" y1="50" x2="150" y2="80"/><text class="dl" x="112" y="62">1 → ∗</text>
+  <line class="drel" x1="250" y1="50" x2="210" y2="80"/><text class="dl" x="224" y="62">1 → ∗</text>
+  <line class="drel" x1="180" y1="136" x2="180" y2="118"/><text class="dl" x="184" y="132">1 → ∗</text>
+  <text class="dl" x="180" y="14" text-anchor="middle">filter: dimension → fact (single direction)</text>
+</svg>`,
+groupby:`<svg class="diag" viewBox="0 0 360 160" role="img" aria-label="Group By reduces rows">
+  <text class="dl" x="60" y="16" text-anchor="middle">12 readings / hour</text>
+  ${[0,1,2,3,4,5].map(i=>`<rect class="box" x="24" y="${26+i*17}" width="72" height="13" rx="3"/>`).join("")}
+  <text x="60" y="150" text-anchor="middle" class="dl">08:00 · 08:05 · …</text>
+  <path class="drel" d="M110 80 h40"/><polygon points="150,80 142,76 142,84" fill="var(--ink-soft)"/>
+  <text x="180" y="74" class="dl">Group By (hour,</text><text x="180" y="86" class="dl">DateKey, Loc) · average</text>
+  <rect class="gd" x="268" y="66" width="80" height="28" rx="5"/><text class="dt" x="308" y="84" text-anchor="middle">1 row/hour</text>
+</svg>`,
+unpivot:`<svg class="diag" viewBox="0 0 360 160" role="img" aria-label="Unpivot: wide to long">
+  <text class="dl" x="70" y="14" text-anchor="middle">Wide (one col per month)</text>
+  <rect class="box" x="16" y="22" width="40" height="18"/><rect class="box" x="56" y="22" width="34" height="18"/><rect class="box" x="90" y="22" width="34" height="18"/><rect class="box" x="124" y="22" width="34" height="18"/>
+  <text x="36" y="35" text-anchor="middle" class="dl">Country</text><text x="73" y="35" text-anchor="middle" class="dl">Jan</text><text x="107" y="35" text-anchor="middle" class="dl">Feb</text><text x="141" y="35" text-anchor="middle" class="dl">Mar</text>
+  <path class="drel" d="M172 60 h26"/><polygon points="198,60 190,56 190,64" fill="var(--ink-soft)"/>
+  <text x="185" y="50" text-anchor="middle" class="dl">Unpivot</text><text x="185" y="74" text-anchor="middle" class="dl">Other Cols</text>
+  <text class="dl" x="290" y="14" text-anchor="middle">Long (3 columns)</text>
+  <rect class="box" x="214" y="22" width="44" height="18"/><rect class="gd" x="258" y="22" width="44" height="18"/><rect class="gd" x="302" y="22" width="44" height="18"/>
+  <text x="236" y="35" text-anchor="middle" class="dl">Country</text><text x="280" y="35" text-anchor="middle" class="dl">Month</text><text x="324" y="35" text-anchor="middle" class="dl">Sales</text>
+  ${[0,1,2].map(i=>`<rect class="box" x="214" y="${44+i*18}" width="44" height="16"/><rect class="box" x="258" y="${44+i*18}" width="44" height="16"/><rect class="box" x="302" y="${44+i*18}" width="44" height="16"/>`).join("")}
+</svg>`,
+dual:`<svg class="diag" viewBox="0 0 360 150" role="img" aria-label="Dual storage mode">
+  <rect class="box" x="18" y="20" width="110" height="30" rx="5"/><text x="73" y="39" text-anchor="middle" class="dl">FactStoreSales · Import</text>
+  <rect class="box" x="18" y="100" width="130" height="30" rx="5"/><text x="83" y="119" text-anchor="middle" class="dl">FactOnlineSales · DirectQuery</text>
+  <rect class="hi" x="214" y="58" width="128" height="34" rx="6"/><text class="dt" x="278" y="79" text-anchor="middle">DimCalendar · Dual</text>
+  <line class="drel" x1="128" y1="35" x2="214" y2="68"/><text class="dl" x="150" y="44">acts as Import</text>
+  <line class="drel" x1="148" y1="115" x2="214" y2="84"/><text class="dl" x="150" y="112">acts as DirectQuery</text>
+</svg>`,
+profiling:`<svg class="diag" viewBox="0 0 360 86" role="img" aria-label="Status bar: profiling">
+  <rect class="box" x="10" y="14" width="340" height="30" rx="5"/><text x="20" y="33" class="dl">Power Query ▸ status bar (bottom)</text>
+  <rect class="box" x="10" y="50" width="150" height="26" rx="5"/><text x="85" y="67" text-anchor="middle" class="dl">Column profiling:</text>
+  <rect class="box" x="166" y="50" width="86" height="26" rx="5"/><text x="209" y="67" text-anchor="middle" class="dl">top 1,000 rows</text>
+  <rect class="gd" x="256" y="50" width="94" height="26" rx="5"/><text x="303" y="67" text-anchor="middle" class="dt">entire data set ✓</text>
+</svg>`,
+perf:`<svg class="diag" viewBox="0 0 360 150" role="img" aria-label="Performance analyzer">
+  <text x="16" y="16" class="dl">Performance analyzer · timings (ms)</text>
+  ${[["Visual A","DAX",210,"var(--accent)"],["Visual B","Render",120,"var(--blue)"],["Visual C","DAX",60,"var(--good)"]].map((r,i)=>`
+   <text x="16" y="${42+i*34}" class="dl">${r[0]}</text>
+   <rect class="box" x="92" y="${31+i*34}" width="250" height="16" rx="4"/>
+   <rect x="92" y="${31+i*34}" width="${r[2]}" height="16" rx="4" fill="${r[3]}" opacity=".55"/>
+   <text x="${96+Number(r[2])+4}" y="${43+i*34}" class="dl">${r[2]}</text>`).join("")}
+</svg>`,
+keyinf:`<svg class="diag" viewBox="0 0 360 150" role="img" aria-label="Key influencers fields">
+  <rect class="gd" x="14" y="18" width="104" height="112" rx="7"/><text class="dt" x="66" y="36" text-anchor="middle">Analyze</text><text x="66" y="56" text-anchor="middle" class="dl">Avg Resolution</text><text x="66" y="70" text-anchor="middle" class="dl">Hours</text>
+  <rect class="hi" x="128" y="18" width="104" height="112" rx="7"/><text class="dt" x="180" y="36" text-anchor="middle">Explain by</text><text x="180" y="58" text-anchor="middle" class="dl">Region</text><text x="180" y="76" text-anchor="middle" class="dl">Support Plan</text>
+  <rect class="box" x="242" y="18" width="104" height="112" rx="7"/><text class="dt" x="294" y="36" text-anchor="middle">Expand by</text><text x="294" y="58" text-anchor="middle" class="dl">Customer ID</text><text x="294" y="76" text-anchor="middle" class="dl">(level, not factor)</text>
+</svg>`,
+funnel:`<svg class="diag" viewBox="0 0 360 150" role="img" aria-label="Funnel">
+  ${[["Lead",300],["Qualified",230],["Proposal",160],["Negotiation",100],["Transacted",54]].map((r,i)=>`
+   <rect class="hi" x="${180-r[1]/2}" y="${16+i*25}" width="${r[1]}" height="19" rx="3"/>
+   <text x="180" y="${30+i*25}" text-anchor="middle" class="dl">${r[0]}</text>`).join("")}
+</svg>`,
+scatter:`<svg class="diag" viewBox="0 0 360 160" role="img" aria-label="Scatter with outliers">
+  <line class="drel" x1="40" y1="130" x2="340" y2="130"/><line class="drel" x1="40" y1="130" x2="40" y2="14"/>
+  <text x="190" y="150" text-anchor="middle" class="dl">Orders</text>
+  ${[[70,110],[90,100],[110,92],[130,86],[95,105],[120,96],[150,80],[160,74],[135,88]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--blue)" opacity=".6"/>`).join("")}
+  <circle cx="300" cy="34" r="6" fill="var(--bad)"/><text x="300" y="26" text-anchor="middle" class="dl">outlier</text>
+</svg>`,
+treemap:`<svg class="diag" viewBox="0 0 360 150" role="img" aria-label="Treemap">
+  <rect class="hi" x="14" y="14" width="190" height="80"/><text x="109" y="58" text-anchor="middle" class="dt">A</text>
+  <rect class="gd" x="208" y="14" width="138" height="48"/><text x="277" y="42" text-anchor="middle" class="dt">B</text>
+  <rect class="box" x="208" y="66" width="80" height="28"/><text x="248" y="84" text-anchor="middle" class="dl">C</text>
+  <rect class="box" x="292" y="66" width="54" height="28"/><text x="319" y="84" text-anchor="middle" class="dl">D</text>
+  <rect class="hi" x="14" y="98" width="110" height="38"/><text x="69" y="121" text-anchor="middle" class="dl">E</text>
+  <rect class="gd" x="128" y="98" width="218" height="38"/><text x="237" y="121" text-anchor="middle" class="dl">F</text>
+</svg>`,
+bins:`<svg class="diag" viewBox="0 0 360 120" role="img" aria-label="Bins of 500">
+  <line class="drel" x1="20" y1="90" x2="340" y2="90"/>
+  ${[0,1,2,3,4].map(i=>`<line class="drel" x1="${40+i*64}" y1="86" x2="${40+i*64}" y2="94"/><text x="${40+i*64}" y="108" text-anchor="middle" class="dl">$${i*500}</text>`).join("")}
+  ${[0,1,2,3].map(i=>`<rect class="gd" x="${42+i*64}" y="${70-i*8}" width="60" height="${20+i*8}" rx="3"/>`).join("")}
+  <text x="180" y="16" text-anchor="middle" class="dl">automatic $500 bins on OrderValue</text>
+</svg>`,
+rlsflow:`<svg class="diag" viewBox="0 0 360 120" role="img" aria-label="RLS flow">
+  ${[["1 · Create role","+ DAX filter","(Desktop)"],["2 · Publish","","(Service)"],["3 · Assign","people","(Service)"],["4 · Test","View as","(Desktop)"]].map((r,i)=>`
+   <rect class="box" x="${8+i*88}" y="34" width="78" height="50" rx="7"/>
+   <text x="${47+i*88}" y="54" text-anchor="middle" class="dl">${r[0]}</text>
+   <text x="${47+i*88}" y="68" text-anchor="middle" class="dl">${r[1]}</text>
+   <text x="${47+i*88}" y="80" text-anchor="middle" class="dl" style="opacity:.7">${r[2]}</text>
+   ${i<3?`<path class="drel" d="M${86+i*88} 59 h10"/><polygon points="${96+i*88},59 ${90+i*88},55 ${90+i*88},63" fill="var(--ink-soft)"/>`:""}`).join("")}
+</svg>`,
+pin:`<svg class="diag" viewBox="0 0 360 130" role="img" aria-label="Pin visual to dashboard">
+  <rect class="box" x="14" y="20" width="140" height="90" rx="7"/><text x="84" y="16" text-anchor="middle" class="dl">Report</text>
+  <rect class="hi" x="28" y="40" width="112" height="40" rx="4"/><text x="84" y="64" text-anchor="middle" class="dl">visual 📌 Pin</text>
+  <path class="drel" d="M158 65 h44"/><polygon points="202,65 194,61 194,69" fill="var(--ink-soft)"/>
+  <rect class="box" x="206" y="20" width="140" height="90" rx="7"/><text x="276" y="16" text-anchor="middle" class="dl">Dashboard</text>
+  <rect class="gd" x="220" y="40" width="112" height="40" rx="4"/><text x="276" y="64" text-anchor="middle" class="dl">pinned tile</text>
+</svg>`
+};
+D.pivot=`<svg class="diag" viewBox="0 0 360 150" role="img" aria-label="Pivot: long to wide">
+  <text class="dl" x="76" y="14" text-anchor="middle">Long (Month | Sales)</text>
+  <rect class="box" x="24" y="20" width="52" height="16"/><rect class="box" x="76" y="20" width="56" height="16"/>
+  <text x="50" y="32" text-anchor="middle" class="dl">Month</text><text x="104" y="32" text-anchor="middle" class="dl">Sales</text>
+  ${["Jan","Feb","Mar"].map((m,k)=>`<rect class="box" x="24" y="${36+k*17}" width="52" height="15"/><rect class="box" x="76" y="${36+k*17}" width="56" height="15"/><text x="50" y="${47+k*17}" text-anchor="middle" class="dl">${m}</text>`).join("")}
+  <path class="drel" d="M150 70 h24"/><polygon points="174,70 166,66 166,74" fill="var(--ink-soft)"/>
+  <text x="190" y="62" class="dl">Pivot</text><text x="190" y="80" class="dl">Column</text>
+  <text class="dl" x="300" y="14" text-anchor="middle">Wide (1 col per month)</text>
+  <rect class="gd" x="236" y="36" width="36" height="16"/><rect class="gd" x="272" y="36" width="36" height="16"/><rect class="gd" x="308" y="36" width="38" height="16"/>
+  <text x="254" y="48" text-anchor="middle" class="dl">Jan</text><text x="290" y="48" text-anchor="middle" class="dl">Feb</text><text x="327" y="48" text-anchor="middle" class="dl">Mar</text>
+  <rect class="box" x="236" y="52" width="36" height="15"/><rect class="box" x="272" y="52" width="36" height="15"/><rect class="box" x="308" y="52" width="38" height="15"/>
+</svg>`;
+D.transpose=`<svg class="diag" viewBox="0 0 360 110" role="img" aria-label="Transpose: flip rows and columns">
+  <text class="dl" x="78" y="14" text-anchor="middle">Before (headers in rows)</text>
+  <rect class="hi" x="18" y="20" width="52" height="16"/><text x="44" y="32" text-anchor="middle" class="dl">Region</text>
+  <rect class="hi" x="18" y="38" width="52" height="16"/><text x="44" y="50" text-anchor="middle" class="dl">Sales</text>
+  <rect class="box" x="70" y="20" width="36" height="16"/><rect class="box" x="106" y="20" width="36" height="16"/>
+  <rect class="box" x="70" y="38" width="36" height="16"/><rect class="box" x="106" y="38" width="36" height="16"/>
+  <path class="drel" d="M152 38 h24"/><polygon points="176,38 168,34 168,42" fill="var(--ink-soft)"/>
+  <text x="190" y="30" class="dl">Transpose</text><text x="190" y="48" class="dl">(flip)</text>
+  <text class="dl" x="300" y="14" text-anchor="middle">After (in columns)</text>
+  <rect class="hi" x="250" y="20" width="48" height="16"/><rect class="hi" x="298" y="20" width="48" height="16"/>
+  <text x="274" y="32" text-anchor="middle" class="dl">Region</text><text x="322" y="32" text-anchor="middle" class="dl">Sales</text>
+  <rect class="box" x="250" y="38" width="48" height="16"/><rect class="box" x="298" y="38" width="48" height="16"/>
+</svg>`;
+D.bookmark=`<svg class="diag" viewBox="0 0 360 172" role="img" aria-label="Bookmark switches">
+  ${[["Data","OFF","filters and slicers"],["Display","ON","what shows/hides + formatting"],["Current Page","OFF","which page it jumps to"]].map((r,k)=>{const on=r[1]==="ON";return `
+   <text x="16" y="${32+k*42}" class="dt">${r[0]}</text>
+   <text x="16" y="${47+k*42}" class="dl">${r[2]}</text>
+   <rect x="244" y="${20+k*42}" width="52" height="24" rx="12" fill="${on?'color-mix(in srgb,var(--good) 45%,var(--paper))':'var(--line)'}" stroke="${on?'var(--good)':'var(--ink-soft)'}"/>
+   <circle cx="${on?284:256}" cy="${32+k*42}" r="9" fill="var(--paper)" stroke="${on?'var(--good)':'var(--ink-soft)'}"/>
+   <text x="306" y="${36+k*42}" class="dt" style="fill:${on?'var(--good)':'var(--ink-soft)'}">${r[1]}</text>`;}).join("")}
+  <text x="16" y="164" class="dl">Button that ONLY shows/hides a visual → Display ON · Data OFF · Current Page OFF</text>
+</svg>`;
+D.transforms=D.unpivot+D.pivot+D.transpose;
+
+/* ---------- questions ---------- */
+const S1="Model the data",S2="Prepare the data",S3="Visualize and analyze",S4="Manage and secure";
+const Q=[
+{s:S1,n:1,rep:1,t:"multi",d:"groupby",ask:"A model has Date and Location dimensions and a Temperatures fact table (one reading every 5 min per location). You must shrink the table **without losing** average temperature per hour and location. Which **two** actions do you take?",
+ o:["Create a column with the start hour of each Reading Time","Disable the load of the Temperatures query in Power Query","Remove the rows that fall exactly on the hour","Group By hour, DateKey and LocationKey with the **average** of Temp C","Group By DateKey, Reading Time and LocationKey with the **max** of Temp C"],c:[0,3],
+ w:"The table is heavy because of its granularity: 12 readings per hour. (A) First create a **start-hour** column so you can group by hour; (D) then **Group By** hour + DateKey + LocationKey taking the **average** (what the report needs) collapses 12 rows into 1 per hour. Disabling the load (B) removes the table from the model; removing rows (C) loses data; the max (E) and 5-min granularity don't give the hourly average."},
+{s:S1,n:2,rep:1,t:"single",ask:"You need a measure that **always** returns total 2022 sales, regardless of the year selected in visuals. Which function do you combine with SUM?",
+ o:["CALCULATE","FILTER","IGNORE","SUMX"],c:[0],
+ w:"**CALCULATE** is the only function that **changes the filter context**: `CALCULATE(SUM(Sales[Amount]), Date[Year]=2022)` forces 2022 even if the visual filters another year. FILTER returns a table (not a number), SUMX sums row by row, and IGNORE is only used inside SUMMARIZECOLUMNS."},
+{s:S1,n:3,t:"single",ask:"You need to **reduce the cardinality** of a column. What do you do?",
+ o:["Add a prefix to each value","Add a suffix to each value","Replace nulls with 0","Reduce the number of **distinct** values"],c:[3],
+ w:"Cardinality = how many **distinct values** a column has. Fewer unique values = better VertiPaq compression and a lighter model. A fixed prefix/suffix leaves the same number of distinct values; replacing nulls with 0 doesn't generally reduce them."},
+{s:S1,n:4,t:"single",d:"perf",ask:"You want to know **how long the queries** of the visuals on a page take. What do you use?",
+ o:["Refresh the data model","Best Practices Analyzer in Tabular Editor","Session Diagnostics in Power Query","Performance analyzer"],c:[3],
+ w:"**Performance analyzer** (Report view › View) records each visual's time: **DAX** query, **render** and 'other'. Session Diagnostics measures **Power Query** (the refresh), and Best Practices Analyzer reviews model **design**, not run-time."},
+{s:S1,n:5,rep:1,t:"single",ask:"What does `List.Dates(#date(2020,05,31), 365, #duration(1,0,0,0))` return?",
+ o:["Days that **end** on 2020-05-31 and start 365 days earlier","Days that **start** on 2020-05-31 and advance 365 days","Months ending in May 2020","Months starting in May 2020"],c:[1],
+ w:"`List.Dates(start, count, step)`. With start 2020-05-31, 365 dates and a **1-day** step, it generates days that **start** on 2020-05-31 and advance one by one. Since the first day counts, the last is **2021-05-30**."},
+{s:S1,n:6,t:"single",ask:"You want a DAX date table that picks up the model's first and last date **on its own**. Which function?",
+ o:["CALENDAR","CALENDARAUTO","DATE","DATEDIFF"],c:[1],
+ w:"**CALENDARAUTO** scans the whole model and builds the date range automatically. CALENDAR also creates a date table, but you give it the start and end (e.g. with MIN/MAX). DATE builds a single date; DATEDIFF subtracts dates."},
+{s:S1,n:7,t:"multi",ask:"Which **two** elements do you use when creating a **quick measure**?",
+ o:["Calculations","Conditional columns","DAX queries","Fields","Power Query M functions"],c:[0,3],
+ w:"You pick a **Calculation** (e.g. 'running total') and assign it **Fields**. Power BI writes the DAX for you; you don't use conditional columns or M."},
+{s:S1,n:8,t:"multi",ask:"From which **two** Power BI Desktop views can you **create a measure**?",
+ o:["Table view","Page view","Power Query Editor","Report view"],c:[0,3],
+ w:"**Table view** and **Report view** offer New measure on the ribbon (Calculations). Power Query transforms data with M before load and doesn't handle DAX; 'Page view' isn't a Desktop view."},
+{s:S1,n:9,t:"single",ask:"You'll use Performance Analyzer and don't want the **data engine cache** to skew the test, but you can't restart Power BI Desktop. What do you do **first**?",
+ o:["Add a blank page and select it","Connect DAX Studio to the model","Run Clear Cache","Run Refresh Metadata"],c:[1],
+ w:"**Clear Cache** clears that cache, but it lives **inside DAX Studio**, so the first step is to **connect it** to the model. The blank page clears the **visual** cache (a different one); Refresh Metadata doesn't clear cache."},
+{s:S1,n:10,t:"single",ask:"What is the **first step** to create a new hierarchy?",
+ o:["In Model view, drag one column onto another","In Model view, right-click a column › Create hierarchy","In Report view, drag one column onto another"],c:[1],
+ w:"Since 2021, **dragging** no longer creates hierarchies (it only adds fields to an existing one). The first step is **right-click the column › Create hierarchy** in Model view."},
+{s:S1,n:11,t:"single",d:"star",ask:"You have the Sales fact table and the Regions dimension (unique region names). You want to filter sales by region. What do you do?",
+ o:["Combine both into a calculated table","Create a **one-to-many** relationship from Regions to Sales","Turn on bidirectional cross-filter","Set the existing relationship to single"],c:[1],
+ w:"Regions is the **dimension** with unique values (the 'one' side) and Sales repeats the region (the 'many' side): **one-to-many from Regions to Sales**, with the filter flowing from the dimension to the fact. There's no existing relationship to adjust, and bidirectional isn't needed."},
+{s:S1,n:12,rep:1,t:"multi",d:"star",ask:"A Sales fact table and Product, Customer and Date dimensions. Which **two** actions relate them correctly?",
+ o:["**One-to-many** relationships from dimensions to the fact","Turn on bidirectional cross-filter","Use **single-direction** cross-filter","Use many-to-many relationships"],c:[0,2],
+ w:"It's the **star schema**: one-to-many from each dimension to Sales and single-direction cross-filter. Bidirectional and many-to-many can create **ambiguous filter paths** and hurt performance."},
+{s:S1,n:13,rep:1,t:"multi",ask:"Which **two** model elements does Power BI create **with DAX**?",
+ o:["Calculated table","Display folder","Hierarchies","Numeric range parameter"],c:[0,3],
+ w:"A **numeric range parameter** creates a **calculated table** and a **measure** behind the scenes. Display folders and hierarchies only **organize** fields."},
+{s:S1,n:14,rep:1,t:"single",ask:"With a remote source, you want to turn off cross-highlighting and cross-filtering **by default**. Which option do you set?",
+ o:["Filters, under Query reduction","Persistent filters, under Report settings","Reduce number of queries sent by, under Query reduction","Slicers, under Query reduction"],c:[2],
+ w:"**Reduce number of queries sent by** (Options › Query reduction): a click on a visual stops firing queries in all the others. The Slicers and Filters options only control **when** their changes apply (Apply button)."},
+
+{s:S2,n:15,t:"multi",ask:"Which **two** advantages does **Import** have over DirectQuery?",
+ o:["Full support for Power Query M functions","Full support for Quick Insights","Less local disk usage","No need to refresh data"],c:[0,1],
+ w:"Import **copies** the data into the model, so it supports all **M functions** and **Quick Insights**. 'Less disk' and 'no refresh' are advantages of **DirectQuery**. ⚠️ Attempt 1 asked this the other way around: read carefully whether they want Import's or DirectQuery's advantages."},
+{s:S2,n:16,rep:1,t:"single",ask:"A matrix shows inventory by product and warehouse. You want to **highlight** products below a critical threshold. What do you do?",
+ o:["Add a trend line","Apply **conditional formatting** with icons","Turn on anomaly detection","Use a slicer to filter them"],c:[1],
+ w:"**Conditional formatting with icons** flags the problem and keeps the rest visible. A slicer **hides** data instead of highlighting; trend lines and anomalies are for time series."},
+{s:S2,n:17,rep:1,t:"multi",ask:"You want to be able to **change the server name** after publishing. Which **two** actions do you take?",
+ o:["Create a parameter","Create a query with the server name","Change permissions in Data source settings","Use the **parameter** as the server in Data source settings","Change the Source step of every query"],c:[0,3],
+ w:"You create a **parameter** with the server name and **use it as the server**. Being a parameter, it can be **edited from the service** after publishing; a normal query can't."},
+{s:S2,n:18,t:"single",d:"transforms",ask:"A table has Country and one column per month of sales. You want **all sales in one column** and another with the month. What do you do in Power Query?",
+ o:["Select Country and use Pivot Column","Select Country and use **Unpivot Other Columns**","Select the first sales column and use Unpivot Columns","Use Transpose"],c:[1],
+ w:"Select **Country** and use **Unpivot Other Columns**: the months collapse into two columns, Month and Sales, and it keeps working for months you add later.\n\n**The three transforms, same example:**\n**Unpivot** (wide→long): `Country | Jan | Feb | Mar` becomes `Country | Month | Sales`. Each month becomes a row, which is what a model needs to aggregate.\n**Pivot** (long→wide): the opposite, `Month | Sales` becomes one column per month. Good for a summary table, not for the model.\n**Transpose**: just flips rows↔columns, with no key logic. Useful when headers arrive in rows; here it would make a mess."},
+{s:S2,n:19,t:"multi",ask:"Sales Amount has **nulls** and there is **text** in numeric fields. Which **two** actions clean the data?",
+ o:["Filter out nulls in Power Query","Create a DAX measure that returns only valid values","Clean by hand in Excel and re-import","Replace the text with numbers in Power Query","Change the column type to text"],c:[0,3],
+ w:"In **Power Query** you filter out nulls and replace text with numbers, because it fixes the data on **every refresh**. A measure only changes what's shown, Excel by hand isn't repeatable, and switching to text breaks the calculations. (In real life, first confirm the nulls can be dropped.)"},
+{s:S2,n:20,t:"single",d:"dual",ask:"FactStoreSales is **Import** and FactOnlineSales is **DirectQuery**. DimCalendar relates to both. Which storage mode do you give DimCalendar for fast queries?",
+ o:["DirectQuery","Dual","Import","None"],c:[1],
+ w:"**Dual** lets DimCalendar act as **Import** when joined to the Import table and as **DirectQuery** when joined to the DirectQuery table, avoiding needless trips to the source. Pure Import or pure DirectQuery would favor only one."},
+{s:S2,n:21,rep:0,t:"single",d:"profiling",ask:"You imported a 10,000-row Excel and want **Column distribution** to consider **all** rows. What do you do? (official answer, with a caveat)",
+ o:["Change Advanced in Data Source Settings","Change Edit Permissions in Data Source Settings","Turn on **Column Profile** in Power Query","Change Query Settings"],c:[2],
+ w:"Officially: turn on **Column Profile**. But it's **incomplete**: by default only the **first 1,000 rows** are analyzed; what truly expands it to all is the **status bar › Column profiling based on entire data set** (question 24 asks it correctly)."},
+{s:S2,n:22,rep:1,t:"single",ask:"You have 3 tables (category, subcategory, product). How do you prepare **one dimension** for a star schema?",
+ o:["Import all three and relate them","Import only the products table","**Merge** into a single Product table","Append into a single Product table"],c:[2],
+ w:"**Merge** joins the **columns** of the related tables into one Product dimension. Append stacks **rows**; leaving the three separate would be a snowflake, not a star."},
+{s:S2,n:23,rep:1,t:"multi",ask:"ProductID has values like `PD15332` and you want to strip the letters to keep the number. Which **two** commands work? (official, with a caveat)",
+ o:["Remove Rows","Replace Errors","Replace Values","Trim"],c:[2,3],
+ w:"Officially **Replace Values** and **Trim**. Replace Values changes 'PD' to nothing. **Trim is dubious**: its own explanation says Trim only removes **spaces**, not prefixes. In practice, use Replace Values."},
+{s:S2,n:24,t:"single",d:"profiling",ask:"You want **Column statistics** to be based on **all** the data. What do you do?",
+ o:["Change storage mode to DirectQuery","Change profiling to **entire data set** in the status bar","Turn on column profiling in the View tab","Load the data into the model"],c:[1],
+ w:"Profiling uses the **first 1,000 rows** until you change it in the **status bar** (Column profiling based on entire data set). Turning on the view doesn't change how many rows are analyzed."},
+{s:S2,n:25,rep:1,t:"single",ask:"From which **view** do you change the storage mode of a SQL Server table?",
+ o:["Data view","Model view","Page view","Report view"],c:[1],
+ w:"The **storage mode** is in the **table's properties**, inside **Model view**."},
+{s:S2,n:26,rep:1,t:"single",ask:"You want to find anomalies with **Column quality** and **Column distribution**. Which interface do you use?",
+ o:["Advanced Editor","Power Query Editor","Data view","Model view"],c:[1],
+ w:"The **profiling** tools (Column quality, distribution, profile) live in **Power Query Editor** (View tab). The Advanced Editor only shows the M code."},
+{s:S2,n:27,rep:1,t:"single",ask:"Auto date/time is **off** and you want to analyze by year, quarter, month, **week** and day, with little weight. What do you do?",
+ o:["Add a date dimension table","Add year/month/week columns to the fact table","Turn on Auto date/time for the current file","Turn on Auto date/time globally"],c:[0],
+ w:"The keyword is **week**: Auto date/time **doesn't** include weeks and bloats the model. A dedicated **date dimension table** gives every level with little weight."},
+{s:S2,n:28,rep:1,t:"single",ask:"Model1 is already published (measures and relationships, over Azure Databricks). You have Build permission. Your report must **reuse that logic and reflect its changes**. Which connection?",
+ o:["Import to Warehouse1","DirectQuery to Warehouse1","**Live connection** to Model1 in the service","Live connection to another model"],c:[2],
+ w:"A **Live connection to Model1** inherits its **measures and relationships** and reflects the model's changes. Connecting straight to the warehouse **skips** all that logic."},
+
+{s:S3,n:29,fail:1,t:"single",ask:"A visual receives **cross-highlight** from another. By default, what data does its **tooltip** show?",
+ o:["A tooltip page with the highlighted data","The **unfiltered and** the filtered data","Only the data **filtered by the highlight**","The unfiltered total"],c:[2],
+ w:"With cross-highlight, the default tooltip shows **only the data filtered by the highlight** (not a filtered-vs-unfiltered comparison). **Tooltip pages** don't come by default: you must create and assign them. ⚠️ This was the only miss: B was chosen, the correct answer is C."},
+{s:S3,n:30,rep:1,t:"single",ask:"A stacked column chart uses the year/quarter/month/day hierarchy. You **don't** want the **year** level shown. What do you do?",
+ o:["Filter by quarter, month and day","Filter by year","Change Maximum Range in Format","**Remove Year** from the hierarchy on the X-axis"],c:[3],
+ w:"To hide the year level you **remove Year from the X-axis field**. Filters change **which data** is shown, not the hierarchy **levels**."},
+{s:S3,n:31,t:"multi",d:"bookmark",ask:"You want a **bookmark** that only shows or hides a visual and nothing else. Which **three** settings do you use?",
+ o:["Turn off **Data**","Turn off **Current Page**","Turn off Display","Turn on Current Page","Turn on Data","Turn on **Display**"],c:[0,1,5],
+ w:"A **bookmark** saves a *state* of the page, with three switches you choose to capture or not:\n**Data** = the active filters and slicers · **Display** = what shows/hides and the formatting · **Current Page** = which page it takes you to when opened.\nFor a button that **only** shows or hides a visual: **Display ON** (captures visibility), **Data OFF** (so it doesn't carry filters or change what the user filtered) and **Current Page OFF** (doesn't jump to another page). That's why A, B and F are correct.\n*Tip:* leaving Data ON would also freeze the filters; leaving Current Page ON would move you to the page where it was created."},
+{s:S3,n:32,t:"single",ask:"What is the **first step** to create a **Python** visual?",
+ o:["Configure Python global options","Enable preview features","Enable script visuals in Visualizations","**Install Python** on the computer"],c:[3],
+ w:"First **install Python** on your machine: Power BI Desktop uses your local install. The options and script visual are configured afterward. (Attempt 1 had the same question but with R.)"},
+{s:S3,n:33,t:"single",ask:"You want to list the **top 10 products** by total sales. Which DAX function?",
+ o:["MAXA","MAXX","RANKX","TOPN"],c:[3],
+ w:"**TOPN** returns the top N rows (the top 10). RANKX gives each row's **position**; MAXA/MAXX return **one** max value, not a list."},
+{s:S3,n:34,t:"single",d:"keyinf",ask:"A **Key influencers** visual analyzes Average Resolution Hours in Customers. Region and Support Plan are factors; Customer ID sets the level **without** being a factor. Which mapping is correct?",
+ o:["Region & Support Plan → **Explain by**; Customer ID → **Expand by**","Region & Support Plan → Expand by; Customer ID → Explain by","All three → Explain by","Customer ID → Analyze"],c:[0],
+ w:"**Explain by** holds the candidate factors → Region and Support Plan. **Expand by** sets the level of detail without making it a factor → Customer ID. **Analyze** holds the metric (Average Resolution Hours)."},
+{s:S3,n:35,rep:1,t:"single",d:"funnel",ask:"You want to show opportunities in **five sequential stages**, from lead to transacted. Which visual?",
+ o:["Funnel","Slicer","Treemap","Waterfall"],c:[0],
+ w:"The **Funnel** shows a **linear** process where one stage flows to the next. Waterfall shows a total that goes up and down."},
+{s:S3,n:36,t:"single",d:"scatter",ask:"You want to see the relationship between **orders and shipped orders** by category, with the **outliers** visible. Which visual?",
+ o:["Card","Gauge","Scatter","Treemap"],c:[2],
+ w:"The **Scatter** plots two numeric measures and leaves the **outliers** away from the cloud of points. Card/Gauge show a single number; Treemap shows proportions."},
+{s:S3,n:37,t:"single",d:"bins",ask:"OrderValue is a numeric **calculated column**. You want to group it into **$500** ranges without picking values by hand. What do you do?",
+ o:["Change its summarization to Average","Create bins of 500 on Quantity","**Create bins of 500 on OrderValue**","Create a manual group of OrderValue"],c:[2],
+ w:"**Bins** build equal **automatic** ranges and work on calculated columns → bins of 500 on **OrderValue**. On Quantity it would group a different column; a manual group requires picking values by hand."},
+{s:S3,n:38,t:"multi",d:"pin",ask:"The Product Insight page has size **Tooltip** and must appear, filtered by product, when hovering over Sales by Product. You can't change its dimensions. Which **two** things do you configure?",
+ o:["Page: Tooltip Off; size Tooltip","Page: Tooltip On; size 16:9","**Page: Tooltip On; size Tooltip**","Visual: Tooltips Off","Visual: Tooltips On; type Default","**Visual: Tooltips On; type Report page; page Product Insight**"],c:[2,5],
+ w:"Two parts: the **page** as **Tooltip On + size Tooltip**, and the **visual** with **Tooltips On + type Report page + page Product Insight**. Type Default would give the normal tooltip; 16:9 would change the dimensions (which you can't touch)."},
+{s:S3,n:39,t:"single",ask:"You want to **sync a slicer** across pages. What is **required**?",
+ o:["They must be the same type","They must be visible","They must have the same title","They must use the **same column**"],c:[3],
+ w:"Slicers sync on the **field/column**. They can be different types (list vs dropdown) or even hidden; the title doesn't matter."},
+{s:S3,n:40,rep:1,t:"single",d:"treemap",ask:"Which visual shows data as **nested rectangles**?",
+ o:["Bar chart","Column chart","Slicer","Treemap"],c:[3],
+ w:"The **Treemap** shows data as **nested rectangles** sized by value."},
+{s:S3,n:41,t:"single",ask:"There are **unexpected spikes** in revenue on certain dates. You want to identify **and explain** them. What do you do?",
+ o:["Use Key influencers","**Anomaly detection** on a line chart","Use a decomposition tree","Highlight outliers with conditional formatting"],c:[1],
+ w:"**Anomaly detection** on a line chart finds the spikes in the time series **and proposes explanations**. The others cover only part of the goal."},
+
+{s:S4,n:42,rep:1,t:"single",d:"rlsflow",ask:"Each employee must see only their department's sales with **RLS**. What do you do **first**?",
+ o:["Publish the report to the service","**Create a role** in Power BI Desktop","Define filter parameters in Desktop","Move the workspace to Premium"],c:[1],
+ w:"The order is: **create the role with its DAX filter in Desktop** → publish → assign people in the service → test with View as. RLS does **not** require Premium."},
+{s:S4,n:43,rep:1,t:"single",ask:"You want to share **several models and reports together** without emailing internal users. What do you create?",
+ o:["A deployment pipeline","A workspace","An **app**","Metrics"],c:[2],
+ w:"An **app** packages the content to share it together. (Per Microsoft, adding someone to a **workspace** does send a notification.)"},
+{s:S4,n:44,t:"single",ask:"The team worries that unauthorized users will **export** sensitive data. What do you do so only authorized users export?",
+ o:["Apply **sensitivity labels**","Assign the Contributor role","Turn off report sharing","Turn on DirectQuery"],c:[0],
+ w:"**Sensitivity labels** (Microsoft Purview) protect the content by each user's **permissions**, including export. Contributor would give more access, not less; the others don't control per-user export."},
+{s:S4,n:45,t:"single",ask:"Assign a workspace role that allows **editing, deleting and viewing** (least privilege). Which one?",
+ o:["Admin","Contributor","Member","Viewer"],c:[1],
+ w:"**Contributor** is the **minimum** role that can edit, delete and view. Viewer only views; Member and Admin have more than needed."},
+{s:S4,n:46,t:"multi",ask:"Which **three** report objects can be **pinned** to a dashboard?",
+ o:["Custom visual","Filter","Image","Ribbon chart","Slicer"],c:[0,2,3],
+ w:"You can pin **custom visual, image and ribbon chart** (and most visuals). Loose **filters and slicers can't be pinned**: the dashboard is for an at-a-glance view, the report is for interaction."},
+{s:S4,n:47,rep:1,t:"multi",ask:"Which **three** dashboard visuals accept **alerts**?",
+ o:["Card","Gauge","KPI","Treemap","Waterfall"],c:[0,1,2],
+ w:"**Card, Gauge and KPI** show **a single value** comparable to a threshold, so they accept alerts. Treemap and Waterfall don't."},
+{s:S4,n:48,t:"single",ask:"The Excel files are on an **on-premises SharePoint** (data center in Montreal). The model refreshes once a day. What do you recommend?",
+ o:["A Point-to-Site VPN","A Site-to-Site VPN","An **on-premises data gateway**","Azure Data Box"],c:[2],
+ w:"An **on-premises** source needs an **on-premises data gateway** for the service to refresh it. VPNs connect networks to Azure and Data Box migrates data; neither handles the scheduled refresh of a local source."},
+{s:S4,n:49,t:"single",d:"pin",ask:"You want to **create a dashboard** from a published report. Which option do you use?",
+ o:["Copy visual as image","Export data","**Pin visual**","Spotlight"],c:[2],
+ w:"**Pin visual** pins a visual to a dashboard (existing or new). Export data, Copy as image and Spotlight don't create a dashboard."},
+{s:S4,n:50,t:"single",ask:"How many refreshes per day can you schedule in a **Premium per user** workspace?",
+ o:["1","8","16","48"],c:[3],
+ w:"**Premium per user = 48** refreshes/day; **shared capacity = 8**. (The 8 appeared in attempt 1.)"}
+];
+
+/* ---------- engine ---------- */
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
+const eq=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+const SECS=[S1,S2,S3,S4];
+const app=document.getElementById("app");
+let i=0, ans={}, stage="quiz";
+Q.forEach(q=>ans[q.n]={sel:[],rev:false});
+
+function render(){
+  if(stage==="results")return renderResults();
+  const q=Q[i], a=ans[q.n];
+  const multi=q.t==="multi";
+  const answered=Object.values(ans).filter(x=>x.rev).length;
+  const opts=q.o.map((t,o)=>{
+    let cls="optbtn";
+    if(a.rev){ if(q.c.includes(o))cls+=" correct"; else if(a.sel.includes(o))cls+=" wrong"; }
+    else if(a.sel.includes(o))cls+=" sel";
+    return `<button class="${cls}" data-o="${o}"><span class="k">${String.fromCharCode(65+o)}</span>${inl(t)}</button>`;
+  }).join("");
+  const ok=a.rev&&eq(q.c,a.sel);
+  app.innerHTML=`
+    <div class="card" style="padding:12px 16px">
+      <div class="bar"><span style="width:${(i+1)/Q.length*100}%"></span></div>
+      <div class="mini" style="margin-top:6px;display:flex;justify-content:space-between">
+        <span>Question ${i+1} of ${Q.length}</span><span>${answered} answered</span></div>
+    </div>
+    <div class="card">
+      <div class="qhead">
+        <span class="qn">${q.n}</span>
+        <span class="pill blue">${esc(q.s)}</span>
+        ${q.rep?'<span class="pill">Repeated</span>':''}
+        ${q.fail?'<span class="pill bad">Missed on the attempt</span>':''}
+        <span class="pill amber">${multi?'Multiple correct':'One correct'}</span>
+      </div>
+      <div class="ask">${inl(q.ask)}</div>
+      ${q.d&&a.rev?D[q.d]:''}
+      ${opts}
+      <div class="expl ${a.rev?'show':''}">
+        <span class="pill ${ok?'good':'bad'}">${ok?'✓ Correct':'✗ Review'}</span>
+        <div class="lab good" style="margin-top:8px">Correct answer: ${q.c.map(x=>String.fromCharCode(65+x)).join(" and ")}</div>
+        <div class="lab why">Why</div>
+        <div class="why">${inl(q.w)}</div>
+      </div>
+      <div class="btnrow">
+        <button class="btn" id="prev" ${i===0?'disabled':''}>← Previous</button>
+        ${a.rev
+          ? (i<Q.length-1?`<button class="btn dark" id="next">Next →</button>`:`<button class="btn dark" id="results">See results</button>`)
+          : `<button class="btn dark" id="check" ${a.sel.length?'':'disabled'}>Check</button>`}
+        <span class="spacer"></span>
+        ${i<Q.length-1?`<button class="btn" id="skip">Skip</button>`:''}
+      </div>
+    </div>
+    ${multi&&!a.rev?'<p class="mini" style="text-align:center">Select all that apply, then press Check.</p>':''}`;
+}
+
+function renderResults(){
+  let correct=0; const bySec={};
+  SECS.forEach(s=>bySec[s]={c:0,t:0});
+  Q.forEach(q=>{const a=ans[q.n];bySec[q.s].t++;if(a.rev&&eq(q.c,a.sel)){correct++;bySec[q.s].c++;}});
+  const pct=Math.round(correct/Q.length*100);
+  const wrong=Q.filter(q=>!(ans[q.n].rev&&eq(q.c,ans[q.n].sel)));
+  app.innerHTML=`
+    <div class="card">
+      <div class="eyebrow">Simulation result</div>
+      <div style="font-size:42px;font-weight:800;letter-spacing:-.02em">${correct}/${Q.length} <span style="font-size:18px;color:var(--ink-soft)">(${pct}%)</span></div>
+      <div class="bar" style="margin:10px 0"><span style="width:${pct}%;background:${pct>=80?'var(--good)':'var(--accent)'}"></span></div>
+      <p class="mini">Practice Assessment target: 80%.</p>
+      <div style="margin-top:10px">
+        ${SECS.map(s=>`<div class="res"><span>${esc(s)}</span><span class="mini">${bySec[s].c}/${bySec[s].t}</span></div>`).join("")}
+      </div>
+    </div>
+    ${wrong.length?`<div class="card"><strong>To review (${wrong.length}):</strong>
+      <div class="seclist" style="margin-top:8px">${wrong.map(q=>`<button class="pill" data-go="${Q.indexOf(q)}" style="cursor:pointer">Q${q.n}</button>`).join("")}</div></div>`:'<div class="card"><strong>Perfect — all correct! 🎉</strong></div>'}
+    <div class="card warn">
+      <strong>⚠️ Read this:</strong> in the source document these answers were given by Claude, and 20 questions were already known from attempt 1. To measure your real level, take this simulation <strong>without reading the explanations</strong> and compare.
+      <ul style="margin-top:8px">
+        <li><strong>Q29</strong> (the miss): a tooltip under cross-highlight shows only the filtered data (C).</li>
+        <li><strong>Q21 and Q23</strong>: official answers with a caveat (see their explanation).</li>
+        <li><strong>Q15</strong>: careful — Import vs DirectQuery was asked the other way in attempt 1.</li>
+      </ul>
+    </div>
+    <div class="btnrow"><button class="btn dark" id="restart">Restart simulation</button>
+      <span class="spacer"></span><button class="btn" id="back0">Go to Q1</button></div>`;
+}
+
+app.addEventListener("click",e=>{
+  const ob=e.target.closest(".optbtn");
+  if(ob){const q=Q[i],a=ans[q.n];if(a.rev)return;const o=+ob.dataset.o;
+    if(q.t==="multi")a.sel=a.sel.includes(o)?a.sel.filter(x=>x!==o):[...a.sel,o];else a.sel=[o];
+    render();return;}
+  const id=e.target.id;
+  if(id==="check"){const a=ans[Q[i].n];if(!a.sel.length)return;a.rev=true;render();return;}
+  if(id==="next"){i=Math.min(Q.length-1,i+1);render();window.scrollTo(0,0);return;}
+  if(id==="skip"){i=Math.min(Q.length-1,i+1);render();window.scrollTo(0,0);return;}
+  if(id==="prev"){i=Math.max(0,i-1);render();window.scrollTo(0,0);return;}
+  if(id==="results"){stage="results";render();window.scrollTo(0,0);return;}
+  if(id==="restart"){i=0;stage="quiz";Q.forEach(q=>ans[q.n]={sel:[],rev:false});render();window.scrollTo(0,0);return;}
+  if(id==="back0"){i=0;stage="quiz";render();window.scrollTo(0,0);return;}
+  const g=e.target.closest("[data-go]");
+  if(g){i=+g.dataset.go;stage="quiz";render();window.scrollTo(0,0);return;}
+});
+document.getElementById("theme").addEventListener("click",()=>{
+  const r=document.documentElement,d=r.getAttribute("data-theme")==="dark";
+  r.setAttribute("data-theme",d?"light":"dark");
+});
+render();
+</script>
+</body>
+</html>
