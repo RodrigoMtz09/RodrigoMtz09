@@ -1,0 +1,975 @@
+29 de diciembre de 2026 · 50 preguntas con opciones, respuesta correcta
+y explicación
+
+Resultado: 98 %, con 49 de 50 correctas
+
+El puntaje objetivo es 80 %. La única fallada fue la 29, de la sección
+Visualizar y analizar los datos. Las otras tres secciones salieron al
+100 %.
+
+Las respuestas las dio Claude, no Rodrigo. El 98 % no mide qué tan listo
+está Rodrigo para el examen real. Además, 20 de las 50 preguntas ya
+habían salido en el primer intento y Claude ya conocía la respuesta
+oficial.
+
+La que falló (29): pedía qué muestra el tooltip por defecto cuando un
+visual recibe cross-highlight. Claude marcó B (datos filtrados y sin
+filtrar). La correcta es C (solo los filtrados).
+
+Dos respuestas oficiales con reservas: la 21 y la 23. El motivo está en
+su explicación.
+
+Las preguntas están resumidas y traducidas al español. Los nombres de
+funciones y botones siguen en inglés porque así salen en el examen. La
+etiqueta «Repetida» indica que también salió en el primer intento.
+
+Modelar los datos (preguntas 1 a 14)
+
+Pregunta 1 · Repetida
+
+Un modelo tiene las dimensiones Date y Location, y una tabla de hechos
+Temperatures con una lectura cada 5 minutos por ubicación. Hay que
+reducir la tabla sin perder los reportes de temperatura promedio por
+hora y ubicación. ¿Qué dos acciones haces?
+
+  A. Crear una columna con la hora de inicio de cada Reading Time
+
+  B. Desactivar la carga de la consulta Temperatures en Power Query
+
+  C. Quitar las filas que caen exactamente en la hora en punto
+
+  D. Usar Group By por hora, DateKey y LocationKey, con el promedio de
+  Temp C
+
+  E. Usar Group By por DateKey, Reading Time y LocationKey, con el
+  máximo de Temp C
+
+Respuestas correctas: A y D
+
+Por qué: Primero necesitas una columna de hora para poder agrupar por
+ella. Después, Group By reduce las filas de 12 por hora a 1. Debe ser
+promedio porque eso pide el reporte. Desactivar la carga sacaría la
+tabla del modelo.
+
+Pregunta 2 · Repetida
+
+Necesitas una medida que siempre dé las ventas totales de 2022, sin
+importar el año elegido en los visuales. ¿Qué función DAX combinas con
+SUM?
+
+  A. CALCULATE
+
+  B. FILTER
+
+  C. IGNORE
+
+  D. SUMX
+
+Respuesta correcta: A
+
+Por qué: CALCULATE evalúa una expresión cambiando el contexto de filtro.
+FILTER devuelve una tabla, SUMX suma fila por fila e IGNORE solo se usa
+dentro de SUMMARIZECOLUMNS.
+
+Pregunta 3
+
+Hay que reducir la cardinalidad de una columna. ¿Qué haces?
+
+  A. Agregar un prefijo a cada valor
+
+  B. Agregar un sufijo a cada valor
+
+  C. Cambiar los nulos por 0
+
+  D. Reducir la cantidad de valores distintos
+
+Respuesta correcta: D
+
+Por qué: La cardinalidad es justo eso: cuántos valores distintos hay. Un
+prefijo o sufijo fijo deja la misma cantidad de valores distintos.
+
+Pregunta 4
+
+Quieres saber cuánto tardan las consultas de un visual en una página del
+reporte. ¿Qué usas?
+
+  A. Refrescar el modelo de datos
+
+  B. Best Practices Analyzer en Tabular Editor
+
+  C. Session Diagnostics en Power Query Editor
+
+  D. Performance analyzer
+
+Respuesta correcta: D
+
+Por qué: Performance analyzer muestra los tiempos de cada objeto de la
+página. Session Diagnostics mide Power Query, o sea el refresco. Best
+Practices Analyzer revisa el diseño del modelo, no los tiempos.
+
+Pregunta 5 · Repetida
+
+¿Qué devuelve = List.Dates(#date(2020,05,31), 365, #duration(1,0,0,0))?
+
+  A. Días que terminan el 31 de mayo de 2020 y empiezan 365 días antes
+
+  B. Días que empiezan el 31 de mayo de 2020 y avanzan 365 días
+
+  C. Meses que terminan en mayo de 2020
+
+  D. Meses que empiezan en mayo de 2020
+
+Respuesta correcta: B
+
+Por qué: Los argumentos son fecha inicial, cantidad y paso. Aquí el paso
+es de 1 día. Como el primer día cuenta, la última fecha de la lista es
+el 30 de mayo de 2021.
+
+Pregunta 6
+
+Quieres crear con DAX una tabla de fechas que tome sola la primera y la
+última fecha del modelo. ¿Qué función usas?
+
+  A. CALENDAR
+
+  B. CALENDARAUTO
+
+  C. DATE
+
+  D. DATEDIFF
+
+Respuesta correcta: B
+
+Por qué: CALENDARAUTO busca el rango en el modelo. CALENDAR también crea
+fechas, pero tú le das el inicio y el fin.
+
+Pregunta 7
+
+¿Qué dos elementos usas al crear una quick measure?
+
+  A. Cálculos (Calculations)
+
+  B. Columnas condicionales
+
+  C. Consultas DAX
+
+  D. Campos (Fields)
+
+  E. Funciones M de Power Query
+
+Respuestas correctas: A y D
+
+Por qué: Eliges un cálculo y le asignas campos. Power BI escribe el DAX
+por ti.
+
+Pregunta 8
+
+¿Desde qué dos interfaces de Power BI Desktop puedes crear una medida?
+
+  A. Table view
+
+  B. Page view
+
+  C. Power Query Editor
+
+  D. Report view
+
+Respuestas correctas: A y D
+
+Por qué: Las dos vistas ofrecen la opción en la cinta, en Calculations.
+Power Query transforma los datos antes de cargarlos y no maneja medidas
+DAX.
+
+Pregunta 9
+
+Vas a usar Performance Analyzer y no quieres que la caché del motor de
+datos altere la prueba. No puedes reiniciar Power BI Desktop. ¿Qué haces
+primero?
+
+  A. Agregar una página en blanco y seleccionarla
+
+  B. Conectar DAX Studio al modelo
+
+  C. Ejecutar Clear Cache
+
+  D. Ejecutar Refresh Metadata
+
+Respuesta correcta: B
+
+Por qué: Clear Cache sí borra esa caché, pero está dentro de DAX Studio,
+así que primero hay que conectarlo. La página en blanco sirve para la
+caché de los visuales, que es otra.
+
+Pregunta 10
+
+¿Cuál es el primer paso para crear una jerarquía nueva?
+
+  A. En Model view, arrastrar una columna sobre otra
+
+  B. En Model view, clic derecho en una columna y Create hierarchy
+
+  C. En Report view, arrastrar una columna sobre otra
+
+Respuesta correcta: B
+
+Por qué: Arrastrar ya no crea jerarquías desde 2021. Solo sirve para
+agregar campos a una que ya existe.
+
+Pregunta 11
+
+Tienes la tabla de hechos Sales y la dimensión Regions, con nombres de
+región únicos. Quieres filtrar ventas por región. ¿Qué haces?
+
+  A. Combinar ambas tablas en una tabla calculada
+
+  B. Crear una relación one-to-many de Regions a Sales
+
+  C. Activar el filtro cruzado bidireccional
+
+  D. Poner en single la dirección de la relación existente
+
+Respuesta correcta: B
+
+Por qué: La dimensión tiene valores únicos (lado uno) y las ventas
+repiten región (lado muchos). El filtro viaja de Regions a Sales. El
+enunciado no menciona una relación existente que se pueda ajustar.
+
+Pregunta 12 · Repetida
+
+Hay una tabla de hechos Sales y las dimensiones Product, Customer y
+Date. ¿Qué dos acciones haces para relacionarlas bien?
+
+  A. Crear relaciones one-to-many de las dimensiones a la tabla de
+  hechos
+
+  B. Activar el filtro cruzado bidireccional
+
+  C. Usar filtro cruzado en una sola dirección
+
+  D. Usar relaciones many-to-many
+
+Respuestas correctas: A y C
+
+Por qué: Es el esquema de estrella. El filtro bidireccional y las
+relaciones many-to-many pueden crear rutas ambiguas y afectar el
+rendimiento.
+
+Pregunta 13 · Repetida
+
+¿Qué dos elementos del modelo crea Power BI con DAX?
+
+  A. Calculated table
+
+  B. Display folder
+
+  C. Jerarquías
+
+  D. Numeric range parameter
+
+Respuestas correctas: A y D
+
+Por qué: El parámetro numérico genera por dentro una tabla calculada y
+una medida. Las carpetas y jerarquías solo organizan campos.
+
+Pregunta 14 · Repetida
+
+Con un origen de datos remoto, quieres apagar el cross highlighting y el
+filtrado cruzado por defecto. ¿Qué opción configuras?
+
+  A. Filters, en Query reduction
+
+  B. Persistent filters, en Report settings
+
+  C. Reduce number of queries sent by, en Query reduction
+
+  D. Slicers, en Query reduction
+
+Respuesta correcta: C
+
+Por qué: Con esa opción, un clic en un visual deja de lanzar consultas
+de los demás. Las opciones de Slicers y Filters controlan cuándo se
+aplican sus cambios.
+
+Preparar los datos (preguntas 15 a 28)
+
+Pregunta 15
+
+¿Qué dos ventajas tiene Import frente a DirectQuery?
+
+  A. Soporte completo de las funciones M de Power Query
+
+  B. Soporte completo de Quick Insights
+
+  C. Menos uso de disco local
+
+  D. No hace falta refrescar los datos
+
+Respuestas correctas: A y B
+
+Por qué: Import copia los datos y por eso permite todo. Las otras dos
+son ventajas de DirectQuery. En el primer intento salió esta pregunta al
+revés, así que lee bien cuál piden.
+
+Pregunta 16 · Repetida
+
+Una matriz muestra inventario por producto y almacén. Quieres resaltar
+los productos por debajo de un umbral crítico. ¿Qué haces?
+
+  A. Agregar una línea de tendencia
+
+  B. Aplicar formato condicional con íconos
+
+  C. Activar la detección de anomalías
+
+  D. Usar un slicer para filtrarlos
+
+Respuesta correcta: B
+
+Por qué: El formato condicional marca el problema y mantiene visible el
+resto. Un slicer esconde datos, no los resalta.
+
+Pregunta 17 · Repetida
+
+Quieres poder cambiar el nombre del servidor después de publicar el
+modelo. ¿Qué dos acciones haces?
+
+  A. Crear un parámetro
+
+  B. Crear una consulta con el nombre del servidor
+
+  C. Cambiar los permisos en Data source settings
+
+  D. Usar el parámetro como servidor en Data source settings
+
+  E. Cambiar el paso Source de cada consulta para que apunte a esa
+  consulta
+
+Respuestas correctas: A y D
+
+Por qué: Los parámetros se pueden editar desde la configuración del
+modelo en el servicio. Una consulta normal no.
+
+Pregunta 18
+
+Una tabla tiene la columna Country y una columna por cada mes de ventas.
+Quieres todas las ventas en una sola columna y otra columna con el mes.
+¿Qué haces en Power Query?
+
+  A. Seleccionar Country y usar Pivot Column
+
+  B. Seleccionar Country y usar Unpivot Other Columns
+
+  C. Seleccionar la primera columna de ventas y usar Unpivot Columns
+
+  D. Usar Transpose
+
+Respuesta correcta: B
+
+Por qué: Unpivot Other Columns convierte en filas todo menos Country.
+También funcionará con los meses que se agreguen después. Pivot hace lo
+contrario.
+
+Pregunta 19
+
+La columna Sales Amount tiene nulos, y hay texto en campos numéricos.
+¿Qué dos acciones limpian los datos?
+
+  A. Filtrar los nulos en Power Query
+
+  B. Crear una medida DAX que solo devuelva valores válidos
+
+  C. Limpiar a mano en Excel y volver a importar
+
+  D. Reemplazar el texto por números en Power Query
+
+  E. Cambiar el tipo de la columna a texto
+
+Respuestas correctas: A y D
+
+Por qué: Power Query corrige los datos en cada refresco. Una medida solo
+cambia lo que se muestra. Ojo: en un caso real, primero confirma que los
+nulos se puedan descartar.
+
+Pregunta 20
+
+FactStoreSales está en Import y FactOnlineSales en DirectQuery.
+DimCalendar se relaciona con las dos. ¿Qué storage mode le das para que
+las consultas sean rápidas?
+
+  A. DirectQuery
+
+  B. Dual
+
+  C. Import
+
+  D. Ninguno
+
+Respuesta correcta: B
+
+Por qué: Dual se comporta como Import o como DirectQuery según la tabla
+con la que se cruce. Los otros modos solo favorecen a una de las dos.
+
+Pregunta 21
+
+Importaste un Excel de 10,000 filas y quieres que Column distribution
+tome en cuenta todas. ¿Qué haces?
+
+  A. Cambiar Advanced en Data Source Settings
+
+  B. Cambiar Edit Permissions en Data Source Settings
+
+  C. Activar Column Profile en Power Query Editor
+
+  D. Cambiar Query Settings en Power Query Editor
+
+Respuesta correcta: C
+
+Por qué: Es la respuesta oficial, pero está incompleta. Por defecto se
+analizan solo las primeras 1,000 filas. Lo que de verdad lo cambia es la
+barra de estado: Column profiling based on entire data set. La pregunta
+24 lo pide bien.
+
+Pregunta 22 · Repetida
+
+Tienes tres tablas: categoría, subcategoría y producto. ¿Cómo las
+preparas para tener una dimensión en un esquema de estrella?
+
+  A. Importar las tres y relacionarlas
+
+  B. Importar solo la tabla de productos
+
+  C. Hacer Merge para dejar una sola tabla Product
+
+  D. Hacer Append para dejar una sola tabla Product
+
+Respuesta correcta: C
+
+Por qué: Merge une columnas de tablas relacionadas. Append apila filas.
+Dejar las tres separadas sería un copo de nieve, no una estrella.
+
+Pregunta 23 · Repetida
+
+ProductID trae valores como PD15332 y quieres quitar las letras para
+convertirlos en número. ¿Qué dos comandos sirven?
+
+  A. Remove Rows
+
+  B. Replace Errors
+
+  C. Replace Values
+
+  D. Trim
+
+Respuestas correctas: C y D
+
+Por qué: Replace Values cambia PD por nada. Trim es dudosa: Microsoft la
+marca como correcta, pero su propia explicación dice que solo Replace
+Values funciona y que Trim quita espacios. En la práctica, usa Replace
+Values.
+
+Pregunta 24
+
+Quieres que Column statistics se base en todos los datos. ¿Qué haces?
+
+  A. Cambiar el storage mode a DirectQuery
+
+  B. Cambiar el perfilado a entire data set en la barra de estado
+
+  C. Activar column profiling en la pestaña View
+
+  D. Cargar los datos al modelo
+
+Respuesta correcta: B
+
+Por qué: El perfilado usa las primeras 1,000 filas hasta que lo cambias
+en la barra de estado. Activar la vista no cambia cuántas filas analiza.
+
+Pregunta 25 · Repetida
+
+¿Desde qué vista de Power BI Desktop cambias el storage mode de una
+tabla de SQL Server?
+
+  A. Data view
+
+  B. Model view
+
+  C. Page view
+
+  D. Report view
+
+Respuesta correcta: B
+
+Por qué: Está en las propiedades de la tabla, dentro de Model view.
+
+Pregunta 26 · Repetida
+
+Quieres buscar anomalías con Column quality y Column distribution. ¿Qué
+interfaz usas?
+
+  A. Advanced Editor
+
+  B. Power Query Editor
+
+  C. Data view
+
+  D. Model view
+
+Respuesta correcta: B
+
+Por qué: Las herramientas de perfilado viven en Power Query Editor.
+Advanced Editor solo muestra el código M.
+
+Pregunta 27 · Repetida
+
+Auto date/time está desactivado y quieres analizar ventas por año,
+trimestre, mes, semana y día, con poco peso y poco trabajo. ¿Qué haces?
+
+  A. Agregar una tabla de dimensión de fechas
+
+  B. Agregar columnas de año, mes y semana a la tabla de hechos
+
+  C. Activar Auto date/time en el archivo actual
+
+  D. Activar Auto date/time global
+
+Respuesta correcta: A
+
+Por qué: La pista es la palabra semana: Auto date/time no la incluye y
+además infla el modelo.
+
+Pregunta 28 · Repetida
+
+Model1 ya está publicado, tiene medidas y relaciones, y usa un warehouse
+de Azure Databricks. Tienes permiso Build. Tu reporte debe reutilizar
+esa lógica y reflejar sus cambios. ¿Qué conexión usas?
+
+  A. Import a Warehouse1
+
+  B. DirectQuery a Warehouse1
+
+  C. Live connection a Model1 en el servicio
+
+  D. Live connection a otro modelo
+
+Respuesta correcta: C
+
+Por qué: La conexión en vivo hereda medidas y relaciones. Conectarse
+directo al warehouse se salta el modelo.
+
+Visualizar y analizar los datos (preguntas 29 a 41)
+
+Pregunta 29 · Fallada
+
+Un visual está recibiendo cross-highlight de otro. Por defecto, ¿qué
+datos muestra el tooltip del reporte?
+
+  A. Una página de tooltip con los datos resaltados
+
+  B. Los datos sin filtrar y los filtrados
+
+  C. Los datos filtrados por el resaltado
+
+  D. El total sin filtrar
+
+Respuesta correcta: C
+
+Por qué: El tooltip aplica el filtro del resaltado. Las páginas de
+tooltip no vienen por defecto: hay que crearlas y asignarlas.
+
+Pregunta 30 · Repetida
+
+Un gráfico de columnas apiladas usa una jerarquía de año, trimestre, mes
+y día. No quieres que se vea el nivel de año. ¿Qué haces?
+
+  A. Filtrar por trimestre, mes y día
+
+  B. Filtrar por año
+
+  C. Cambiar Maximum Range en Format
+
+  D. Quitar Year de la jerarquía en el eje X
+
+Respuesta correcta: D
+
+Por qué: Los filtros cambian los datos que se muestran, no los niveles
+de la jerarquía.
+
+Pregunta 31
+
+Quieres un bookmark que solo muestre u oculte un visual y no haga nada
+más. ¿Qué tres configuraciones haces?
+
+  A. Desactivar Data
+
+  B. Desactivar Current Page
+
+  C. Desactivar Display
+
+  D. Activar Current Page
+
+  E. Activar Data
+
+  F. Activar Display
+
+Respuestas correctas: A, B y F
+
+Por qué: Display guarda la visibilidad. Data guardaría filtros y Current
+Page te llevaría a la página donde se creó.
+
+Pregunta 32
+
+¿Cuál es el primer paso para crear un visual de Python en Power BI
+Desktop?
+
+  A. Configurar las opciones globales de Python
+
+  B. Activar preview features
+
+  C. Activar script visuals en Visualizations
+
+  D. Instalar Python en la computadora
+
+Respuesta correcta: D
+
+Por qué: Power BI Desktop usa tu instalación local. En el primer intento
+salió igual, pero con R.
+
+Pregunta 33
+
+Quieres listar los 10 productos más vendidos por ventas totales. ¿Qué
+función DAX usas?
+
+  A. MAXA
+
+  B. MAXX
+
+  C. RANKX
+
+  D. TOPN
+
+Respuesta correcta: D
+
+Por qué: TOPN devuelve las primeras N filas. RANKX da el lugar que ocupa
+cada fila. MAXA y MAXX devuelven un solo valor máximo.
+
+Pregunta 34
+
+Un visual Key influencers analiza Average Resolution Hours en una tabla
+Customers. Region y Support Plan deben evaluarse como factores. Customer
+ID debe fijar el nivel de análisis sin contar como factor. ¿En qué campo
+va cada uno? (Pregunta de arrastrar)
+
+  A. Analyze
+
+  B. Expand by
+
+  C. Explain by
+
+Respuesta correcta: Region y Support Plan: Explain by. Customer ID:
+Expand by.
+
+Por qué: Explain by contiene los posibles factores. Expand by fija el
+nivel de detalle sin volverlo factor. Analyze lleva la métrica.
+
+Pregunta 35 · Repetida
+
+Quieres mostrar oportunidades en cinco etapas en secuencia, de lead a
+transacted. ¿Qué visual usas?
+
+  A. Funnel
+
+  B. Slicer
+
+  C. Treemap
+
+  D. Waterfall
+
+Respuesta correcta: A
+
+Por qué: El embudo muestra un proceso lineal donde una etapa pasa a la
+siguiente. Waterfall muestra un total que sube y baja.
+
+Pregunta 36
+
+Quieres ver la relación entre pedidos y pedidos enviados por categoría,
+con los valores atípicos a la vista. ¿Qué visual usas?
+
+  A. Card
+
+  B. Gauge
+
+  C. Scatter
+
+  D. Treemap
+
+Respuesta correcta: C
+
+Por qué: Scatter cruza dos medidas numéricas, y los atípicos quedan
+lejos de la nube de puntos.
+
+Pregunta 37
+
+OrderValue es una columna calculada numérica. Quieres agruparla en
+rangos seguidos de $500 sin elegir valores a mano. ¿Qué haces?
+
+  A. Cambiar su summarization a Average
+
+  B. Crear bins de 500 en Quantity
+
+  C. Crear bins de 500 en OrderValue
+
+  D. Crear un grupo manual con valores de OrderValue
+
+Respuesta correcta: C
+
+Por qué: Los bins arman rangos iguales de forma automática y funcionan
+con columnas calculadas. Hacerlo en Quantity agruparía otra columna.
+
+Pregunta 38
+
+La página Product Insight tiene tamaño Tooltip y debe aparecer, filtrada
+por producto, al pasar el mouse sobre el gráfico Sales by Product. No
+puedes cambiar sus dimensiones. ¿Cómo configuras la página y el visual?
+(Pregunta con dos listas)
+
+  A. Página: Tooltip Off; tamaño Tooltip
+
+  B. Página: Tooltip On; tamaño 16:9
+
+  C. Página: Tooltip On; tamaño Tooltip
+
+  D. Visual: Tooltips Off
+
+  E. Visual: Tooltips On; tipo Default
+
+  F. Visual: Tooltips On; tipo Report page; página Product Insight
+
+Respuestas correctas: C y F
+
+Por qué: Hay que activar las dos partes: la página como tooltip y el
+visual apuntando a ella. Con tipo Default sale el tooltip normal, y 16:9
+cambiaría las dimensiones.
+
+Pregunta 39
+
+Quieres sincronizar un slicer entre varias páginas. ¿Qué es obligatorio?
+
+  A. Que sean del mismo tipo
+
+  B. Que estén visibles
+
+  C. Que tengan el mismo título
+
+  D. Que usen la misma columna
+
+Respuesta correcta: D
+
+Por qué: Se sincronizan por el campo. Uno puede ser lista y otro
+dropdown, o incluso estar oculto.
+
+Pregunta 40 · Repetida
+
+¿Qué visual muestra los datos como rectángulos anidados?
+
+  A. Bar chart
+
+  B. Column chart
+
+  C. Slicer
+
+  D. Treemap
+
+Respuesta correcta: D
+
+Por qué: Es la definición de treemap.
+
+Pregunta 41
+
+Hay picos inesperados de ingresos en ciertas fechas. Quieres
+identificarlos y explicarlos. ¿Qué haces?
+
+  A. Usar Key influencers
+
+  B. Usar detección de anomalías en un line chart
+
+  C. Usar un decomposition tree
+
+  D. Resaltar atípicos con formato condicional
+
+Respuesta correcta: B
+
+Por qué: La detección de anomalías encuentra los picos en una serie de
+tiempo y propone explicaciones. Las demás opciones cubren solo una
+parte.
+
+Administrar y proteger Power BI (preguntas 42 a 50)
+
+Pregunta 42 · Repetida
+
+Cada empleado debe ver solo las ventas de su departamento con RLS. ¿Qué
+haces primero?
+
+  A. Publicar el reporte en el servicio
+
+  B. Crear un rol en Power BI Desktop
+
+  C. Definir parámetros de filtro en Power BI Desktop
+
+  D. Subir el workspace a Premium
+
+Respuesta correcta: B
+
+Por qué: El orden es: crear el rol con su filtro DAX, publicar y asignar
+personas. RLS no exige Premium.
+
+Pregunta 43 · Repetida
+
+Quieres compartir juntos varios modelos y reportes sin mandar correos a
+los usuarios internos. ¿Qué creas?
+
+  A. Un deployment pipeline
+
+  B. Un workspace
+
+  C. Una app
+
+  D. Metrics
+
+Respuesta correcta: C
+
+Por qué: La app empaqueta el contenido. Según Microsoft, al agregar a
+alguien a un workspace sí le llega aviso.
+
+Pregunta 44
+
+El equipo teme que usuarios sin autorización exporten datos sensibles.
+¿Qué haces para que solo exporten los autorizados?
+
+  A. Aplicar sensitivity labels
+
+  B. Asignar el rol Contributor
+
+  C. Desactivar la opción de compartir reportes
+
+  D. Activar DirectQuery
+
+Respuesta correcta: A
+
+Por qué: Las etiquetas de confidencialidad protegen el contenido según
+los permisos de cada usuario. Contributor daría más acceso, no menos.
+
+Pregunta 45
+
+Hay que asignar un rol del workspace que permita editar, borrar y ver
+contenido. ¿Cuál asignas?
+
+  A. Admin
+
+  B. Contributor
+
+  C. Member
+
+  D. Viewer
+
+  E. No asignar roles y compartir el enlace
+
+Respuesta correcta: B
+
+Por qué: Contributor es el rol mínimo que edita y borra. Viewer solo ve,
+y Member y Admin tienen permisos de más.
+
+Pregunta 46
+
+¿Qué tres objetos de un reporte se pueden anclar a un dashboard?
+
+  A. Custom visual
+
+  B. Filter
+
+  C. Image
+
+  D. Ribbon chart
+
+  E. Slicer
+
+Respuestas correctas: A, C y D
+
+Por qué: Los filtros y slicers sueltos no se anclan. El dashboard es
+para ver de un vistazo, y el reporte es para interactuar.
+
+Pregunta 47 · Repetida
+
+¿Qué tres visuales de un dashboard aceptan alertas?
+
+  A. Card
+
+  B. Gauge
+
+  C. KPI
+
+  D. Treemap
+
+  E. Waterfall
+
+Respuestas correctas: A, B y C
+
+Por qué: Muestran un solo valor que se puede comparar con un umbral.
+
+Pregunta 48
+
+Los Excel del reporte están en un servidor SharePoint dentro de un
+datacenter en Montreal. El modelo debe refrescarse solo cada día. ¿Qué
+recomiendas?
+
+  A. Una VPN Point-to-Site
+
+  B. Una VPN Site-to-Site
+
+  C. Un on-premises data gateway
+
+  D. Azure Data Box
+
+Respuesta correcta: C
+
+Por qué: Es un origen local, así que el servicio necesita el gateway.
+Las VPN conectan con una red de Azure y Data Box sirve para migrar
+datos.
+
+Pregunta 49
+
+Quieres crear un dashboard desde un reporte publicado. ¿Qué opción usas?
+
+  A. Copy visual as image
+
+  B. Export data
+
+  C. Pin visual
+
+  D. Spotlight
+
+Respuesta correcta: C
+
+Por qué: Al anclar un visual puedes elegir un dashboard existente o
+crear uno nuevo.
+
+Pregunta 50
+
+¿Cuántos refrescos al día puedes programar en un workspace Premium per
+user?
+
+  A. 1
+
+  B. 8
+
+  C. 16
+
+  D. 48
+
+Respuesta correcta: D
+
+Por qué: Son 48 con Premium per user y 8 en capacidad compartida. El
+otro número salió en el primer intento.
+
+Fuente: Practice Assessment de Microsoft para el examen PL-300, 29 de
+diciembre de 2026. Las aclaraciones de las preguntas 5, 19, 21 y 23 son
+de Claude.
