@@ -58,6 +58,14 @@
   ul{margin:6px 0 2px;padding-left:20px} li{margin:5px 0;font-size:14.5px}
   .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
   .theme{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px}
+  .optbtn{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14.5px;cursor:pointer}
+  .optbtn.sel{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
+  .optbtn.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper));font-weight:600}
+  .optbtn.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+  .optbtn .k{display:inline-block;width:20px;font-weight:700;color:var(--ink-soft)}
+  .checkbtn{margin-top:6px;border:0;background:color-mix(in srgb,var(--accent) 12%,var(--paper));color:var(--accent-ink);font-weight:700;padding:9px 14px;border-radius:10px;width:100%;cursor:pointer}
+  .checkbtn[disabled]{opacity:.5;cursor:default}
+  .sectionhead{margin:26px 0 2px}
   .foot{color:var(--ink-soft);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
@@ -90,6 +98,11 @@
     Para saberlo, repite el Practice Assessment <strong>sin ayuda</strong> y compara. Úsa esta página para entender el <em>porqué</em>, no para memorizar letras.
   </div>
 
+  <h2 class="sectionhead">🎯 Repaso enfocado: las trampas</h2>
+  <p class="sub" style="margin-top:0">Once preguntas <strong>originales</strong> que machacan justo donde es fácil equivocarse (13, 17, 26, 31, 36 y las confusiones de medida/columna y RLS). Elige, comprueba y lee el porqué.</p>
+  <div id="focus"></div>
+
+  <h2 class="sectionhead">Las 50 del Practice Assessment</h2>
   <div class="controls" id="controls">
     <span class="sub" style="font-size:13px;margin-right:2px">Dominio:</span>
     <button class="fp on" data-f="all">Todas · 50</button>
@@ -212,7 +225,70 @@ function render(){
 }
 render();
 
+/* ---------- Repaso enfocado (preguntas originales sobre las trampas) ---------- */
+const FOCUS=[
+ {tag:"Q13 · Current File vs Global",ask:"Abres un `.pbix` que YA tiene tablas de fecha automáticas ocultas. Desactivas **Auto date/time** en *Options › Global* y guardas. ¿Qué pasa con las tablas ocultas de ESE archivo?",
+  opts:["Se eliminan al guardar.","Siguen ahí: la opción Global solo afecta a archivos NUEVOS.","Se eliminan en el próximo refresco.","Se convierten en una tabla visible."],c:1,
+  why:"La opción Global aplica a archivos nuevos. Para el archivo ya abierto hay que desactivar Auto date/time en **Current File** y marcar tu tabla Calendar como *date table*."},
+ {tag:"Q13 · La solución correcta",ask:"En ese mismo archivo, ¿qué combinación elimina las tablas ocultas y te deja una tabla de fechas propia y usable?",
+  opts:["Solo desactivar Auto date/time en Global.","Desactivar Auto date/time en **Current File** + **Mark as date table** en tu tabla Calendar.","Quitar la jerarquía de fechas del visual.","Cambiar la tabla a DirectQuery."],c:1,
+  why:"Current File limpia las ocultas del archivo abierto; Mark as date table le dice a Power BI cuál es tu calendario para la inteligencia de tiempo."},
+ {tag:"Q26 · Merge vs Append",ask:"Tienes 3 tablas (Category, Subcategory, Product) y quieres **UNA** dimensión Product con todas esas columnas juntas. ¿Qué usas?",
+  opts:["Append.","Merge (unir por clave, como un JOIN).","Group By.","Transpose."],c:1,
+  why:"Merge une **columnas** emparejando por una clave. Append apila **filas** de tablas con la misma estructura."},
+ {tag:"Q26 · Merge vs Append (el otro caso)",ask:"Tienes ventas de enero, febrero y marzo en 3 tablas con **las mismas columnas** y quieres una sola tabla de ventas. ¿Qué usas?",
+  opts:["Merge.","Append (apilar filas).","Pivot columns.","Reference."],c:1,
+  why:"Misma estructura → apilar filas = **Append**. Merge sería para traer columnas de otra tabla por clave."},
+ {tag:"Q11 · Medida vs columna",ask:"¿Cuál de estos **NO** puede ponerse en un slicer ni en *Filters on this page*?",
+  opts:["Una columna calculada.","Una **medida**.","Una columna del origen.","Una jerarquía."],c:1,
+  why:"La medida se evalúa en el contexto del visual; no tiene un valor por fila que un slicer o filtro de página pueda listar."},
+ {tag:"Q11 · Medida vs columna (dónde sí va la columna)",ask:"Quieres un **slicer** de 'Rango de precio' (Bajo/Medio/Alto) por producto. ¿Qué creas?",
+  opts:["Una medida.","Una **columna calculada**.","Un bookmark.","Un parámetro what-if."],c:1,
+  why:"El slicer necesita un valor por fila para listar categorías → columna calculada (o una columna del origen)."},
+ {tag:"Q36 · Gateway estándar vs personal",ask:"Necesitas que **muchos** usuarios refresquen reportes contra un SQL Server local, con administración centralizada. ¿Qué eliges?",
+  opts:["Gateway en modo **personal**.","**On-premises data gateway (standard)**.","No hace falta gateway.","Azure VPN."],c:1,
+  why:"El estándar atiende a varios usuarios y se administra de forma central. El modo **personal** es para un solo usuario."},
+ {tag:"Q36 · Cuándo basta el personal",ask:"¿Cuándo es suficiente el gateway en **modo personal**?",
+  opts:["Para un solo analista que refresca sus propios datasets.","Para toda la organización.","Para DirectQuery compartido entre equipos.","Para publicar paginados."],c:0,
+  why:"Modo personal = un único usuario y sus propios datos. Para compartir con varios, se usa el estándar."},
+ {tag:"RLS · el orden correcto",ask:"¿Cuál es el flujo correcto de Row-Level Security?",
+  opts:["Crear el rol en el servicio y luego probarlo en Desktop.","Crear rol + filtro DAX en **Desktop** → publicar → **asignar personas en el servicio**; probar con **View as**.","Compartir el enlace y después crear el rol.","Aplicar un filtro de página por usuario."],c:1,
+  why:"El rol y su filtro DAX se definen en Desktop (Manage roles), se prueban con View as, y en el servicio solo se **asignan personas** a esos roles."},
+ {tag:"Q31 · RLS no da acceso",ask:"Aplicaste RLS para que Ventas solo vea sus filas, pero el equipo dice que **no puede abrir** el reporte. ¿Qué falta?",
+  opts:["Nada: el RLS ya da acceso al reporte.","**Compartir el reporte** / darles permiso: el RLS filtra datos, NO otorga acceso.","Cambiar el modelo a DirectQuery.","Quitar el rol."],c:1,
+  why:"RLS ≠ permiso de acceso. Primero necesitan acceso al reporte (app o permiso) y ENTONCES el rol limita qué filas ven."},
+ {tag:"Q17 · Trim vs Replace Values",ask:"`ProductID` viene como `PD12345` y quieres quitar el prefijo `PD`. ¿Qué transformación lo hace de verdad?",
+  opts:["Trim.","**Replace Values**: `PD` → (vacío).","Clean.","Lowercase."],c:1,
+  why:"Trim quita **espacios** al inicio/fin, no prefijos. Replace Values sustituye el texto `PD` por nada. (Por eso la opción oficial que marca Trim es dudosa.)"}
+];
+const fsel={};
+const focus=document.getElementById("focus");
+function renderFocus(){
+  focus.innerHTML=FOCUS.map((q,i)=>{
+    const s=fsel[i]||{}, rev=s.rev;
+    const opts=q.opts.map((t,o)=>{
+      let cls="optbtn";
+      if(rev){ if(o===q.c)cls+=" correct"; else if(o===s.o)cls+=" wrong"; }
+      else if(s.o===o)cls+=" sel";
+      return `<button class="${cls}" data-i="${i}" data-o="${o}"><span class="k">${String.fromCharCode(65+o)}</span>${inl(t)}</button>`;
+    }).join("");
+    return `<div class="card q">
+      <div class="qhead"><span class="qn">★</span><span class="pill amber">${esc(q.tag)}</span>
+        ${rev?`<span class="pill ${s.o===q.c?'good':'bad'}">${s.o===q.c?'Correcto':'Incorrecto'}</span>`:''}</div>
+      <div class="ask">${inl(q.ask)}</div>
+      ${opts}
+      ${rev?'':`<button class="checkbtn" data-i="${i}" ${s.o==null?'disabled':''}>Comprobar</button>`}
+      ${rev?`<div class="ansbox show"><div class="lab good">Correcta: ${String.fromCharCode(65+q.c)}</div><div class="lab why">Por qué</div><div class="why">${inl(q.why)}</div></div>`:''}
+    </div>`;
+  }).join("");
+}
+renderFocus();
+
 document.addEventListener("click",e=>{
+  const ob=e.target.closest(".optbtn");
+  if(ob){const i=+ob.dataset.i;if(fsel[i]&&fsel[i].rev)return;fsel[i]={o:+ob.dataset.o,rev:false};renderFocus();return;}
+  const cb=e.target.closest(".checkbtn");
+  if(cb){const i=+cb.dataset.i;if(!fsel[i]||fsel[i].o==null)return;fsel[i].rev=true;renderFocus();return;}
   const r=e.target.closest(".reveal");
   if(r){const b=document.getElementById("a"+r.dataset.n);b.classList.add("show");r.style.display="none";return;}
   const f=e.target.closest("[data-f]");
