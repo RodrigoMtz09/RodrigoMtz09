@@ -1,0 +1,336 @@
+PL-300: resultados y explicaciones del examen de práctica
+
+Dec 29, 2026 · @Roo
+
+Resultado: 98 %, con 49 de 50 correctas
+
+El puntaje objetivo del examen de práctica es 80 %. Preparar los datos,
+Visualizar y analizar, y Administrar y proteger Power BI salieron al 100
+%. Modelar los datos quedó un poco abajo por la única pregunta fallada,
+la 13.
+
+⚠️ Las respuestas las dio Claude, no Rodrigo. El 98 % no mide qué tan
+listo está Rodrigo para el examen real. Para saberlo, hay que repetir el
+examen de práctica sin ayuda y comparar.
+
+La pregunta fallada (13): evitar las tablas de fechas ocultas en un
+modelo que ya existe
+
+-   Respuesta marcada: B (desactivar Auto date/time en las opciones del
+    archivo actual) y C (desactivarlo en las opciones globales).
+
+-   Respuesta correcta: A (marcar la tabla Calendar como tabla de
+    fechas) y B.
+
+-   Por qué: la opción global solo afecta a los archivos nuevos. El
+    archivo que ya está abierto conserva sus tablas ocultas hasta que se
+    cambia su propia opción.
+
+Las preguntas aparecen resumidas en español y agrupadas en el orden en
+que salieron. Los nombres de botones y funciones van en inglés, como en
+el examen.
+
+Modelar los datos (preguntas 1 a 15)
+
+  -------------------------------------------------------------------------
+  #           Qué pedía         Respuesta        Por qué
+                                correcta         
+  ----------- ----------------- ---------------- --------------------------
+  1           Bajar el peso de  A. Convertirla a Los reportes son por día.
+              una columna con   fecha en Power   Sin la hora hay muchos
+              fecha y           Query            menos valores únicos y el
+              milisegundos sin                   modelo comprime mejor.
+              perder filas ni                    Agregar otra columna deja
+              drillthrough                       la pesada adentro.
+
+  2           Reducir una tabla A y D. Crear una Hace falta la hora para
+              con lecturas cada columna con el   poder agrupar por ella, y
+              5 minutos y       inicio de la     agrupar es lo que reduce
+              conservar el      hora y usar      las filas. Tiene que ser
+              promedio por hora Group By por     promedio, no máximo.
+              y ubicación       hora, DateKey y  
+                                LocationKey con  
+                                promedio         
+
+  3           Qué cardinalidad  A. Many-to-many  Hay valores repetidos en
+              evitar por                         ambos lados, así que el
+              ambigua                            filtro no tiene un camino
+                                                 claro.
+
+  4           Relacionar Sales  A y C.           Es el esquema de estrella
+              con Product,      One-to-many de   clásico. El filtro
+              Customer y Date   dimensión a      bidireccional puede crear
+                                hechos, con      rutas ambiguas y bajar el
+                                filtro en una    rendimiento.
+                                sola dirección   
+
+  5           Apagar el cross   C. Reduce number Así un clic en un visual
+              highlighting y    of queries sent  deja de lanzar consultas
+              filtrado por      by, en Query     de todos los demás.
+              defecto con un    reduction        
+              origen remoto                      
+
+  6           Que cada vendedor C y D. Crear un  Es seguridad a nivel de
+              vea solo sus      rol y ponerle un fila (RLS) dinámica: el
+              filas según su    filtro DAX a la  filtro compara la columna
+              UPN               tabla            UPN con el usuario
+                                                 conectado.
+
+  7           Qué permite una   A. Cambiar el    En la implícita el usuario
+              medida implícita  tipo de          pasa de suma a promedio
+              que una explícita agregación desde con un clic. En la
+              no                Values           explícita la fórmula DAX
+                                                 ya está fija.
+
+  8           Reducir el tamaño C. Storage mode  Solo se guarda el esquema
+              del modelo        en DirectQuery   y los datos se quedan en
+                                                 el origen. Import los
+                                                 copia al modelo.
+
+  9           Tres pasos para   A, E y F.        CALENDARAUTO cubre años
+              tener una tabla   CALENDARAUTO,    completos. Usar DISTINCT
+              de fechas útil    columnas de año, sobre la fecha de pedido
+                                mes y día, y     deja huecos.
+                                Mark as date     
+                                table            
+
+  10          Mostrar siempre   A. CALCULATE     Es la función que cambia
+              las ventas de                      el contexto de filtro.
+              2022, sin                          
+              importar el                        
+              filtro                             
+
+  11          Dónde cabe una    A y D. Filters   Una medida solo filtra a
+              columna calculada on this page y   nivel de visual.
+              pero no una       un slicer        
+              medida                             
+
+  12          Qué elementos     A y D.           El parámetro numérico
+              crea Power BI con Calculated table genera por dentro una
+              DAX               y numeric range  tabla y una medida DAX.
+                                parameter        Jerarquías y carpetas son
+                                                 solo organización.
+
+  13          Evitar tablas de  A y B. Mark as   La opción global solo
+  (fallada)   fechas ocultas en date table y     aplica a archivos nuevos.
+              un modelo         desactivar Auto  
+              existente         date/time en     
+                                Current File     
+
+  14          Qué devuelve      B. Una lista de  Los argumentos son inicio,
+              List.Dates con    días que empieza cantidad y paso. Como el
+              31/05/2020, 365 y el 31 de mayo de primer día cuenta, la
+              una duración de 1 2020             última fecha es el 30 de
+              día                                mayo de 2021.
+
+  15          Consultas más     C. Assume        Permite usar INNER JOIN en
+              eficientes sin    Referential      vez de OUTER JOIN en
+              cambiar el modo   Integrity        DirectQuery.
+              de conexión                        
+  -------------------------------------------------------------------------
+
+Preparar los datos (preguntas 16 a 28)
+
+  ------------------------------------------------------------------------
+  #     Qué pedía              Respuesta        Por qué
+                               correcta         
+  ----- ---------------------- ---------------- --------------------------
+  16    Importar un XLS cuando B. Abrirlo en    El formato XLSX no depende
+        falta el Access        Excel y          de ese proveedor.
+        Database Engine, sin   guardarlo como   
+        instalar nada          XLSX             
+
+  17    Quitar el prefijo PD   C y D. Replace   Replace Values cambia PD
+        de ProductID           Values y Trim    por nada. Trim es dudosa:
+                                                ver la última sección.
+
+  18    Resaltar en una matriz B. Formato       Marca el problema sin
+        los productos bajo un  condicional con  esconder el resto. Un
+        umbral                 íconos           slicer filtra, no resalta.
+
+  19    Dónde ver Column       B. Power Query   Ahí viven las herramientas
+        quality y Column       Editor           de perfilado de datos.
+        distribution                            
+
+  20    Reutilizar medidas y   C. Live          El reporte hereda la
+        relaciones de un       connection a     lógica y refleja los
+        modelo ya publicado    Model1           cambios. Conectarse al
+                                                warehouse se salta el
+                                                modelo.
+
+  21    Poder cambiar el       A y D. Crear un  Los parámetros se pueden
+        servidor después de    parámetro y      editar desde el servicio.
+        publicar               usarlo en Data   
+                               source settings  
+
+  22    Dónde se cambia el     B. Model view    Está en las propiedades de
+        storage mode de una                     la tabla, en esa vista.
+        tabla                                   
+
+  23    Detectar valores       B. Los extremos  Muestran qué valores
+        atípicos en una        de Value         aparecen más y menos. En
+        columna de texto       distribution     texto, min y max solo
+                                                indican orden alfabético.
+
+  24    Analizar por año,      A. Tabla de      Auto date/time no incluye
+        trimestre, mes, semana dimensión de     semanas y además infla el
+        y día con poco peso    fechas aparte    modelo.
+
+  25    Dos ventajas de        C y D. Menos     Los datos siguen en el
+        DirectQuery sobre      disco local y no origen y se consultan al
+        Import                 hay que          momento.
+                               refrescar los    
+                               datos            
+
+  26    Convertir categoría,   C. Merge en una  Merge une columnas y
+        subcategoría y         sola tabla       Append apila filas. La
+        producto en una        Product          estrella pide una tabla
+        dimensión                               por dimensión.
+
+  27    Ventaja de un modelo   D. Menos         Se mantiene una sola
+        compartido entre       modelos,         copia. No hace más rápidos
+        varios reportes        refrescos y      los visuales.
+                               almacenamiento   
+
+  28    Dónde poner archivos   B y D. OneDrive  Ambos usan Microsoft
+        planos para refrescar  for Business y   Entra. El OneDrive
+        con credenciales de    SharePoint Team  personal usa una cuenta
+        Microsoft 365          Sites            Microsoft distinta.
+  ------------------------------------------------------------------------
+
+Administrar y proteger Power BI (preguntas 29 a 37)
+
+  ---------------------------------------------------------------------------
+  #     Qué pedía               Respuesta      Por qué
+                                correcta       
+  ----- ----------------------- -------------- ------------------------------
+  29    Máximo de refrescos     C. 8           Es el límite de la capacidad
+        programados al día en                  compartida.
+        capacidad compartida                   
+
+  30    Qué visuales de un      A, B y C.      Son los que muestran un solo
+        dashboard aceptan       Card, gauge y  valor que se puede comparar
+        alertas                 KPI            con un umbral.
+
+  31    Que solo el equipo de   C. Row-level   Restringe los datos según el
+        ventas acceda a los     security       rol. Un enlace no controla qué
+        datos del reporte                      datos se ven.
+
+  32    Primer paso para RLS    B. Crear un    Primero el rol con su filtro
+        por departamento        rol en Power   DAX, luego publicar y asignar
+                                BI Desktop     personas.
+
+  33    Compartir modelos y     C. Una app     Empaqueta el contenido. Al
+        reportes juntos sin                    agregar a alguien a un
+        mandar correos                         workspace sí le llega aviso.
+
+  34    Dónde se ven las        B y D. Correo  El centro de notificaciones es
+        alertas                 y Notification lo normal y el correo es
+                                Center         opcional.
+
+  35    Rol mínimo para         B. Contributor Viewer no puede. Member y
+        programar refrescos                    Admin tienen permisos de más.
+
+  36    Dar acceso a SQL Server C. On-premises El modo estándar atiende a
+        local a muchos usuarios data gateway   varios usuarios. El modo
+        sin exponerlo a                        personal es para uno solo.
+        internet                               
+
+  37    Qué permite marcar un   A y C.         Necesita algún respaldo
+        modelo como             Certificarlo o (endorsement). No requiere
+        discoverable            promoverlo     Premium ni RLS.
+  ---------------------------------------------------------------------------
+
+Visualizar y analizar los datos (preguntas 38 a 50)
+
+  -------------------------------------------------------------------------
+  #     Qué pedía               Respuesta     Por qué
+                                correcta      
+  ----- ----------------------- ------------- -----------------------------
+  38    Primer paso para un     D. Instalar R Power BI Desktop usa la
+        visual de R             en la         instalación local. Las
+                                computadora   opciones se configuran
+                                              después.
+
+  39    Datos en dos o más      B. Matrix     Tiene filas y columnas
+        dimensiones con                       jerárquicas. La tabla es
+        cross-highlight                       plana.
+
+  40    Comprobar que un rol de B. View as    Muestra el reporte como lo
+        RLS funciona                          vería alguien con ese rol.
+
+  41    Detectar patrones raros B y D. Line   La opción Find anomalies se
+        en ventas mensuales     chart con     agrega sobre un gráfico de
+                                anomaly       líneas.
+                                detection     
+
+  42    Línea de análisis con   B. Constant   Acepta una medida. Average,
+        el valor de una medida  line          Max y Min salen de una serie
+        DAX                                   que ya está en el visual.
+
+  43    Que no se vea el nivel  D. Quitar     Un filtro cambia los datos,
+        año de la jerarquía     Year del eje  no los niveles de la
+                                X             jerarquía.
+
+  44    Tipos de datos para un  B y C. Date y Tienen un orden y un rango.
+        eje continuo            Decimal       El texto es categórico.
+                                Number        
+
+  45    Visual de rectángulos   D. Treemap    Es su definición.
+        anidados                              
+
+  46    Visuales con formato    B y D. Matrix Son los que tienen celdas por
+        condicional en columnas y table       columna.
+
+  47    Primer paso para crear  B. Manage     En el servicio solo se
+        un rol de RLS           roles en      asignan personas a roles que
+                                Power BI      ya existen.
+                                Desktop       
+
+  48    Total acumulado con     D. Waterfall  Inicio y final tocan el eje,
+        columnas flotantes en                 y los cambios flotan.
+        medio                                 
+
+  49    Agrupar clientes de     C. Scatter    Es el visual de la lista que
+        edad similar en                       permite clustering.
+        clusters                              
+
+  50    Etapas de venta en      A. Funnel     Muestra un proceso lineal
+        secuencia, de lead a                  donde una etapa pasa a la
+        transacted                            siguiente.
+  -------------------------------------------------------------------------
+
+Qué repasar antes del examen real
+
+Estas confusiones son las más fáciles de cometer:
+
+-   Current File o Global (13): Global solo cambia los archivos nuevos.
+
+-   Merge o Append (26): Merge agrega columnas y Append agrega filas.
+
+-   Medida o columna calculada (11): la medida no entra en slicers ni en
+    filtros de página.
+
+-   Gateway estándar o personal (36): varios usuarios o uno solo.
+
+-   RLS (6, 32, 40 y 47): el rol se crea en Desktop, se prueba con View
+    as y se asigna en el servicio. Salió en cuatro preguntas, más la 31.
+
+En tres preguntas conviene no memorizar la explicación oficial tal cual:
+
+-   17: Microsoft marca Trim como correcta, pero su propia explicación
+    dice que solo Replace Values quita el prefijo y que Trim borra
+    espacios. En la práctica, usa Replace Values.
+
+-   31: la respuesta oficial es RLS, pero RLS filtra datos y no da
+    acceso al reporte. En un caso real también hay que compartirlo con
+    el equipo.
+
+-   36: el texto oficial parece tener un error, porque atribuye el
+    límite de un solo usuario al gateway estándar. Ese límite es del
+    modo personal.
+
+Fuente: respuestas y explicaciones mostradas en el Practice Assessment
+de Microsoft para el examen PL-300, el 29 de diciembre de 2026. Las
+notas de las preguntas 14, 17, 31 y 36 incluyen aclaraciones propias de
+Claude.

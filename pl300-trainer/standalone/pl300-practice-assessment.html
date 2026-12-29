@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-300 · Practice Assessment — 50 preguntas explicadas</title>
+<meta name="claude:search" content="Guía de estudio interactiva del Practice Assessment de Microsoft PL-300 (Power BI Data Analyst). Las 50 preguntas resumidas en español, agrupadas por los cuatro dominios, cada una con un botón 'Mostrar respuesta' que revela la opción correcta y el porqué. Incluye la única pregunta fallada (la 13) y notas sobre explicaciones oficiales dudosas. Sirve como repaso tipo flashcard para autoevaluarse antes del examen real.">
+
+<style>
+  :root{
+    --bg:#f4efe7; --paper:#fbf8f2; --ink:#241f1a; --ink-soft:#6b6257; --line:#e2d9cb;
+    --accent:#b5651d; --accent-ink:#8a4d14; --blue:#2f5d8a; --good:#2e7d4f; --bad:#b23b3b; --amber:#c98a1a;
+    --shadow:0 1px 2px rgba(60,45,25,.06),0 6px 20px rgba(60,45,25,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#17140f;--paper:#201b15;--ink:#f0e9df;--ink-soft:#a99e8e;--line:#352c22;
+      --accent:#e0923f;--accent-ink:#edb063;--blue:#7fb0e0;--good:#5cc389;--bad:#e77;--amber:#e0b24f;}
+  }
+  [data-theme="dark"]{--bg:#17140f;--paper:#201b15;--ink:#f0e9df;--ink-soft:#a99e8e;--line:#352c22;
+    --accent:#e0923f;--accent-ink:#edb063;--blue:#7fb0e0;--good:#5cc389;--bad:#e77;--amber:#e0b24f;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 18px 80px}
+  header .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700}
+  h1{font-size:30px;line-height:1.1;margin:6px 0 4px;letter-spacing:-.02em}
+  h2{font-size:20px;margin:30px 0 10px;letter-spacing:-.01em}
+  p.sub{color:var(--ink-soft);margin:6px 0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin:12px 0}
+  .summary{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .big{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);white-space:nowrap}
+  .pill.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+  .pill.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+  .pill.blue{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+  .pill.amber{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+  .warn{border-left:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--paper))}
+  .controls{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+    padding:10px 0;margin:8px 0 6px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  button{font:inherit;cursor:pointer}
+  .fp{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+  .fp.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .btn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600}
+  .btn.dark{background:var(--accent);border-color:var(--accent);color:#fff}
+  .q{scroll-margin-top:72px}
+  .qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+  .qn{font-weight:800;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-width:34px;text-align:center;padding:2px 6px}
+  .ask{font-size:16.5px;font-weight:600;margin:2px 0 10px}
+  .reveal{border:0;background:color-mix(in srgb,var(--accent) 12%,var(--paper));color:var(--accent-ink);font-weight:700;
+    padding:9px 14px;border-radius:10px;width:100%}
+  .ansbox{margin-top:10px;border-top:1px dashed var(--line);padding-top:12px;display:none}
+  .ansbox.show{display:block}
+  .lab{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .lab.good{color:var(--good)} .lab.why{color:var(--accent-ink);margin-top:10px}
+  .ans{font-size:15.5px;font-weight:600;margin:4px 0 2px}
+  .why{font-size:14.5px;color:var(--ink)}
+  .note{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--amber) 12%,var(--paper));border:1px solid color-mix(in srgb,var(--amber) 35%,var(--line))}
+  code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px}
+  ul{margin:6px 0 2px;padding-left:20px} li{margin:5px 0;font-size:14.5px}
+  .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .theme{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px}
+  .foot{color:var(--ink-soft);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toprow">
+    <header>
+      <div class="eyebrow">Microsoft PL-300 · Practice Assessment</div>
+      <h1>50 preguntas, explicadas</h1>
+      <p class="sub">Resumen en español. Toca <strong>Mostrar respuesta</strong> para autoevaluarte: primero piensa la tuya, luego revela la correcta y el porqué.</p>
+    </header>
+    <button class="theme" id="theme">◐ Tema</button>
+  </div>
+
+  <div class="card summary">
+    <div><div class="big">98%</div><div class="sub">49 / 50 correctas</div></div>
+    <div style="flex:1;min-width:200px">
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="pill good">Preparar 100%</span>
+        <span class="pill good">Visualizar 100%</span>
+        <span class="pill good">Administrar 100%</span>
+        <span class="pill bad">Modelar · falló la 13</span>
+      </div>
+      <p class="sub" style="margin-top:8px;font-size:13.5px">Puntaje objetivo del Practice Assessment: 80%.</p>
+    </div>
+  </div>
+
+  <div class="card warn">
+    <strong>⚠️ Ojo honesto:</strong> en esta corrida las respuestas las dio Claude, no tú. El 98% no mide qué tan listo estás para el examen real.
+    Para saberlo, repite el Practice Assessment <strong>sin ayuda</strong> y compara. Úsa esta página para entender el <em>porqué</em>, no para memorizar letras.
+  </div>
+
+  <div class="controls" id="controls">
+    <span class="sub" style="font-size:13px;margin-right:2px">Dominio:</span>
+    <button class="fp on" data-f="all">Todas · 50</button>
+    <button class="fp" data-f="Modelar">Modelar · 15</button>
+    <button class="fp" data-f="Preparar">Preparar · 13</button>
+    <button class="fp" data-f="Administrar">Administrar · 9</button>
+    <button class="fp" data-f="Visualizar">Visualizar · 13</button>
+    <span style="flex:1"></span>
+    <button class="btn" id="toggleAll">Mostrar todo</button>
+  </div>
+
+  <div id="list"></div>
+
+  <h2>Qué repasar antes del examen real</h2>
+  <div class="card">
+    <p class="sub" style="margin-top:0">Las confusiones más fáciles de cometer:</p>
+    <ul>
+      <li><strong>Current File o Global (13):</strong> la opción <em>Global</em> solo cambia los archivos nuevos; el archivo abierto conserva sus tablas ocultas hasta cambiar <em>su</em> opción.</li>
+      <li><strong>Merge o Append (26):</strong> Merge agrega <em>columnas</em>; Append agrega <em>filas</em>.</li>
+      <li><strong>Medida o columna calculada (11):</strong> la medida no entra en slicers ni en filtros de página.</li>
+      <li><strong>Gateway estándar o personal (36):</strong> estándar = varios usuarios; personal = uno solo.</li>
+      <li><strong>RLS (6, 31, 32, 40 y 47):</strong> el rol se <em>crea</em> en Desktop, se <em>prueba</em> con <code>View as</code> y se <em>asigna</em> en el servicio. Salió en 5 preguntas.</li>
+    </ul>
+  </div>
+  <div class="card warn">
+    <strong>En 3 preguntas no memorices la explicación oficial tal cual:</strong>
+    <ul>
+      <li><strong>17:</strong> Microsoft marca <code>Trim</code> como correcta, pero su propia explicación dice que solo <code>Replace Values</code> quita el prefijo. En la práctica, usa Replace Values.</li>
+      <li><strong>31:</strong> la respuesta oficial es RLS, pero RLS filtra datos, no da acceso al reporte. En un caso real también hay que compartirlo con el equipo.</li>
+      <li><strong>36:</strong> el texto oficial parece tener un error: atribuye el límite de un solo usuario al gateway <em>estándar</em>, cuando ese límite es del modo <em>personal</em>.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    Fuente: respuestas y explicaciones mostradas en el Practice Assessment de Microsoft para PL-300 (29 dic 2026). Las notas de las preguntas 14, 17, 31 y 36 son aclaraciones propias. Contenido parafraseado para estudio personal.
+  </div>
+</div>
+
+<script>
+const DATA=[
+{d:"Modelar",n:1,ask:"Bajar el peso de una columna de fecha con milisegundos, sin perder filas ni drillthrough.",ans:"A. Convertirla a fecha en Power Query.",why:"Los reportes son por día. Sin la hora hay muchos menos valores únicos y el modelo comprime mejor. Agregar otra columna dejaría la pesada adentro."},
+{d:"Modelar",n:2,ask:"Reducir una tabla con lecturas cada 5 minutos y conservar el promedio por hora y ubicación.",ans:"A y D. Crear una columna con el inicio de la hora y usar Group By por hora, DateKey y LocationKey con promedio.",why:"Hace falta la hora para poder agrupar, y agrupar es lo que reduce las filas. Tiene que ser promedio, no máximo."},
+{d:"Modelar",n:3,ask:"¿Qué cardinalidad ambigua hay que evitar?",ans:"A. Many-to-many.",why:"Hay valores repetidos en ambos lados, así que el filtro no tiene un camino claro."},
+{d:"Modelar",n:4,ask:"Relacionar Sales con Product, Customer y Date.",ans:"A y C. One-to-many de dimensión a hechos, con filtro en una sola dirección.",why:"Es el esquema de estrella clásico. El filtro bidireccional puede crear rutas ambiguas y bajar el rendimiento."},
+{d:"Modelar",n:5,ask:"Apagar el cross-highlighting y el filtrado por defecto con un origen remoto.",ans:"C. «Reduce number of queries sent by», en Query reduction.",why:"Así un clic en un visual deja de lanzar consultas de todos los demás."},
+{d:"Modelar",n:6,ask:"Que cada vendedor vea solo sus filas según su UPN.",ans:"C y D. Crear un rol y ponerle un filtro DAX a la tabla.",why:"Es seguridad a nivel de fila (RLS) dinámica: el filtro compara la columna UPN con el usuario conectado."},
+{d:"Modelar",n:7,ask:"¿Qué permite una medida implícita que una explícita no?",ans:"A. Cambiar el tipo de agregación desde Values.",why:"En la implícita el usuario pasa de suma a promedio con un clic. En la explícita la fórmula DAX ya está fija."},
+{d:"Modelar",n:8,ask:"Reducir el tamaño del modelo.",ans:"C. Storage mode en DirectQuery.",why:"Solo se guarda el esquema y los datos se quedan en el origen. Import los copia al modelo."},
+{d:"Modelar",n:9,ask:"Tres pasos para tener una tabla de fechas útil.",ans:"A, E y F. CALENDARAUTO, columnas de año/mes/día, y Mark as date table.",why:"CALENDARAUTO cubre años completos. Usar DISTINCT sobre la fecha de pedido dejaría huecos."},
+{d:"Modelar",n:10,ask:"Mostrar siempre las ventas de 2022, sin importar el filtro.",ans:"A. CALCULATE.",why:"Es la función que cambia el contexto de filtro."},
+{d:"Modelar",n:11,ask:"¿Dónde cabe una columna calculada pero NO una medida?",ans:"A y D. «Filters on this page» y un slicer.",why:"Una medida solo filtra a nivel de visual; no entra en slicers ni filtros de página."},
+{d:"Modelar",n:12,ask:"¿Qué elementos crea Power BI con DAX?",ans:"A y D. Calculated table y numeric range parameter.",why:"El parámetro numérico genera por dentro una tabla y una medida DAX. Jerarquías y carpetas son solo organización."},
+{d:"Modelar",n:13,ask:"Evitar las tablas de fechas ocultas en un modelo que YA existe.",ans:"A y B. Mark as date table y desactivar Auto date/time en Current File.",why:"La opción Global solo aplica a archivos nuevos; el archivo abierto conserva sus tablas ocultas hasta cambiar su propia opción.",failed:true,note:"Tú marcaste B y C. El error fue C (Global): no afecta al archivo ya abierto. La correcta era A (marcar Calendar como tabla de fechas) junto con B."},
+{d:"Modelar",n:14,ask:"¿Qué devuelve List.Dates con 31/05/2020, 365 y una duración de 1 día?",ans:"B. Una lista de días que empieza el 31 de mayo de 2020.",why:"Los argumentos son inicio, cantidad y paso. Como el primer día cuenta, la última fecha es el 30 de mayo de 2021."},
+{d:"Modelar",n:15,ask:"Consultas más eficientes sin cambiar el modo de conexión.",ans:"C. Assume Referential Integrity.",why:"Permite usar INNER JOIN en vez de OUTER JOIN en DirectQuery."},
+
+{d:"Preparar",n:16,ask:"Importar un XLS cuando falta el Access Database Engine, sin instalar nada.",ans:"B. Abrirlo en Excel y guardarlo como XLSX.",why:"El formato XLSX no depende de ese proveedor."},
+{d:"Preparar",n:17,ask:"Quitar el prefijo «PD» de ProductID.",ans:"C y D. Replace Values y Trim.",why:"Replace Values cambia «PD» por nada.",note:"Trim es dudosa: en realidad solo Replace Values quita el prefijo; Trim borra espacios. En la práctica, usa Replace Values."},
+{d:"Preparar",n:18,ask:"Resaltar en una matriz los productos bajo un umbral.",ans:"B. Formato condicional con íconos.",why:"Marca el problema sin esconder el resto. Un slicer filtra, no resalta."},
+{d:"Preparar",n:19,ask:"¿Dónde ves Column quality y Column distribution?",ans:"B. Power Query Editor.",why:"Ahí viven las herramientas de perfilado de datos."},
+{d:"Preparar",n:20,ask:"Reutilizar medidas y relaciones de un modelo ya publicado.",ans:"C. Live connection a Model1.",why:"El reporte hereda la lógica y refleja los cambios. Conectarse al warehouse se saltaría el modelo."},
+{d:"Preparar",n:21,ask:"Poder cambiar el servidor después de publicar.",ans:"A y D. Crear un parámetro y usarlo en Data source settings.",why:"Los parámetros se pueden editar desde el servicio."},
+{d:"Preparar",n:22,ask:"¿Dónde se cambia el storage mode de una tabla?",ans:"B. Model view.",why:"Está en las propiedades de la tabla, en esa vista."},
+{d:"Preparar",n:23,ask:"Detectar valores atípicos en una columna de texto.",ans:"B. Los extremos de Value distribution.",why:"Muestran qué valores aparecen más y menos. En texto, min y max solo indican orden alfabético."},
+{d:"Preparar",n:24,ask:"Analizar por año, trimestre, mes, semana y día con poco peso.",ans:"A. Tabla de dimensión de fechas aparte.",why:"Auto date/time no incluye semanas y además infla el modelo."},
+{d:"Preparar",n:25,ask:"Dos ventajas de DirectQuery sobre Import.",ans:"C y D. Menos disco local y no hay que refrescar los datos.",why:"Los datos siguen en el origen y se consultan al momento."},
+{d:"Preparar",n:26,ask:"Convertir categoría, subcategoría y producto en una dimensión.",ans:"C. Merge en una sola tabla Product.",why:"Merge une columnas y Append apila filas. La estrella pide una tabla por dimensión."},
+{d:"Preparar",n:27,ask:"Ventaja de un modelo compartido entre varios reportes.",ans:"D. Menos modelos, refrescos y almacenamiento.",why:"Se mantiene una sola copia. No hace más rápidos los visuales."},
+{d:"Preparar",n:28,ask:"¿Dónde poner archivos planos para refrescar con credenciales de Microsoft 365?",ans:"B y D. OneDrive for Business y SharePoint Team Sites.",why:"Ambos usan Microsoft Entra. El OneDrive personal usa una cuenta Microsoft distinta."},
+
+{d:"Administrar",n:29,ask:"Máximo de refrescos programados al día en capacidad compartida.",ans:"C. 8.",why:"Es el límite de la capacidad compartida (Premium permite más)."},
+{d:"Administrar",n:30,ask:"¿Qué visuales de un dashboard aceptan alertas?",ans:"A, B y C. Card, gauge y KPI.",why:"Son los que muestran un solo valor que se puede comparar con un umbral."},
+{d:"Administrar",n:31,ask:"Que solo el equipo de ventas acceda a los datos del reporte.",ans:"C. Row-level security.",why:"Restringe los datos según el rol. Un enlace no controla qué datos se ven.",note:"Matiz: RLS filtra datos, no da acceso al reporte. En un caso real también hay que compartirlo con el equipo."},
+{d:"Administrar",n:32,ask:"Primer paso para RLS por departamento.",ans:"B. Crear un rol en Power BI Desktop.",why:"Primero el rol con su filtro DAX; luego publicar y asignar personas."},
+{d:"Administrar",n:33,ask:"Compartir modelos y reportes juntos sin mandar correos.",ans:"C. Una app.",why:"Empaqueta el contenido. Agregar a alguien a un workspace sí le manda aviso."},
+{d:"Administrar",n:34,ask:"¿Dónde se ven las alertas?",ans:"B y D. Correo y Notification Center.",why:"El centro de notificaciones es lo normal; el correo es opcional."},
+{d:"Administrar",n:35,ask:"Rol mínimo para programar refrescos.",ans:"B. Contributor.",why:"Viewer no puede. Member y Admin tienen permisos de más."},
+{d:"Administrar",n:36,ask:"Dar acceso a SQL Server local a muchos usuarios sin exponerlo a internet.",ans:"C. On-premises data gateway (estándar).",why:"El modo estándar atiende a varios usuarios. El modo personal es para uno solo.",note:"El texto oficial parece tener un error: atribuye el límite de un usuario al gateway estándar, cuando ese límite es del modo personal."},
+{d:"Administrar",n:37,ask:"¿Qué permite marcar un modelo como discoverable?",ans:"A y C. Certificarlo o promoverlo.",why:"Necesita algún respaldo (endorsement). No requiere Premium ni RLS."},
+
+{d:"Visualizar",n:38,ask:"Primer paso para un visual de R.",ans:"D. Instalar R en la computadora.",why:"Power BI Desktop usa la instalación local. Las opciones se configuran después."},
+{d:"Visualizar",n:39,ask:"Datos en dos o más dimensiones con cross-highlight.",ans:"B. Matrix.",why:"Tiene filas y columnas jerárquicas. La tabla es plana."},
+{d:"Visualizar",n:40,ask:"Comprobar que un rol de RLS funciona.",ans:"B. View as.",why:"Muestra el reporte como lo vería alguien con ese rol."},
+{d:"Visualizar",n:41,ask:"Detectar patrones raros en ventas mensuales.",ans:"B y D. Line chart con anomaly detection.",why:"La opción Find anomalies se agrega sobre un gráfico de líneas."},
+{d:"Visualizar",n:42,ask:"Línea de análisis con el valor de una medida DAX.",ans:"B. Constant line.",why:"Acepta una medida. Average, Max y Min salen de una serie que ya está en el visual."},
+{d:"Visualizar",n:43,ask:"Que no se vea el nivel «año» de la jerarquía.",ans:"D. Quitar Year del eje X.",why:"Un filtro cambia los datos, no los niveles de la jerarquía."},
+{d:"Visualizar",n:44,ask:"Tipos de datos para un eje continuo.",ans:"B y C. Date y Decimal Number.",why:"Tienen un orden y un rango. El texto es categórico."},
+{d:"Visualizar",n:45,ask:"Visual de rectángulos anidados.",ans:"D. Treemap.",why:"Es su definición."},
+{d:"Visualizar",n:46,ask:"Visuales con formato condicional en columnas.",ans:"B y D. Matrix y table.",why:"Son los que tienen celdas por columna."},
+{d:"Visualizar",n:47,ask:"Primer paso para crear un rol de RLS.",ans:"B. Manage roles en Power BI Desktop.",why:"En el servicio solo se asignan personas a roles que ya existen."},
+{d:"Visualizar",n:48,ask:"Total acumulado con columnas flotantes en medio.",ans:"D. Waterfall.",why:"Inicio y final tocan el eje, y los cambios flotan."},
+{d:"Visualizar",n:49,ask:"Agrupar clientes de edad similar en clusters.",ans:"C. Scatter.",why:"Es el visual de la lista que permite clustering."},
+{d:"Visualizar",n:50,ask:"Etapas de venta en secuencia, de lead a transacted.",ans:"A. Funnel.",why:"Muestra un proceso lineal donde una etapa pasa a la siguiente."}
+];
+
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+let filter="all", allShown=false;
+const list=document.getElementById("list");
+
+function render(){
+  const items=DATA.filter(q=>filter==="all"||q.d===filter);
+  list.innerHTML=items.map(q=>`
+    <div class="card q" id="q${q.n}">
+      <div class="qhead">
+        <span class="qn">${q.n}</span>
+        <span class="pill blue">${q.d}</span>
+        ${q.failed?'<span class="pill bad">La única fallada</span>':''}
+      </div>
+      <div class="ask">${inl(q.ask)}</div>
+      <button class="reveal" data-n="${q.n}" ${allShown?'style="display:none"':''}>Mostrar respuesta ▾</button>
+      <div class="ansbox ${allShown?'show':''}" id="a${q.n}">
+        <div class="lab good">Respuesta correcta</div>
+        <div class="ans">${inl(q.ans)}</div>
+        <div class="lab why">Por qué</div>
+        <div class="why">${inl(q.why)}</div>
+        ${q.note?`<div class="note">${q.failed?'<strong>Tu error:</strong> ':'<strong>⚠️ Nota:</strong> '}${inl(q.note)}</div>`:''}
+      </div>
+    </div>`).join("");
+}
+render();
+
+document.addEventListener("click",e=>{
+  const r=e.target.closest(".reveal");
+  if(r){const b=document.getElementById("a"+r.dataset.n);b.classList.add("show");r.style.display="none";return;}
+  const f=e.target.closest("[data-f]");
+  if(f){filter=f.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===f));render();window.scrollTo({top:0,behavior:"smooth"});return;}
+});
+document.getElementById("toggleAll").addEventListener("click",e=>{
+  allShown=!allShown;e.target.textContent=allShown?"Ocultar todo":"Mostrar todo";render();
+});
+// theme
+const root=document.documentElement;
+document.getElementById("theme").addEventListener("click",()=>{
+  const dark=root.getAttribute("data-theme")==="dark";
+  root.setAttribute("data-theme",dark?"light":"dark");
+});
+</script>
+</body>
+</html>
